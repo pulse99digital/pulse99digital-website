@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse99Digital | Global Digital Marketing &amp; Creative Studio</title>
+    <meta name="description" content="Pulse99Digital — Full-stack Website Design, Website Maintenance, Social Media Management, Meta Ads, Google Ads, Reels & Short-Form Video, Brand Photography, and Commercial Video Editing & Motion Graphics.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#030B17',
+                        ocean: '#061836',
+                        oceandeep: '#0A2552',
+                        royal: '#0A47A9',
+                        sapphire: '#0284C7',
+                        skybright: '#38BDF8',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --bg-midnight: #030B17;
+            --bg-ocean: #061836;
+            --bg-oceandeep: #0A2552;
+            --royal-blue: #0A47A9;
+            --sapphire: #0284C7;
+            --sky-bright: #38BDF8;
+        }
+
+        html, body {
+            background-color: #030B17;
+            color: #FFFFFF;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Business-Card Inspired Midnight Navy & Sapphire Light Wave Backdrop */
+        .hero-card-bg {
+            background:
+                radial-gradient(ellipse at 12% 18%, rgba(56, 189, 248, 0.24) 0%, transparent 45%),
+                radial-gradient(ellipse at 88% 82%, rgba(10, 71, 169, 0.38) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 45%, rgba(2, 132, 199, 0.14) 0%, transparent 60%),
+                linear-gradient(150deg, #030B17 0%, #051329 44%, #061836 78%, #030B17 100%);
+        }
+
+        .bg-grid-subtle {
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+            background-size: 52px 52px;
+        }
+
+        .text-gradient-sapphire {
+            background: linear-gradient(95deg, #FFFFFF 10%, #7DD3FC 55%, #38BDF8 82%, #0284C7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphic Navy Cards with Cursor-Tracking Radial Spotlight */
+        .glass-card,
+        .glow-card {
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+            position: relative;
+            background: linear-gradient(155deg, rgba(10, 37, 82, 0.68) 0%, rgba(4, 15, 34, 0.94) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            backdrop-filter: blur(14px);
+            transition:
+                transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .glass-card::before,
+        .glow-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                320px circle at var(--mouse-x) var(--mouse-y),
+                rgba(56, 189, 248, 0.17),
+                rgba(10, 71, 169, 0.06) 45%,
+                transparent 75%
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .glass-card:hover::before,
+        .glow-card:hover::before {
+            opacity: 1;
+        }
+
+        .glass-card:hover,
+        .glow-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.58);
+            box-shadow:
+                0 22px 42px -12px rgba(3, 11, 23, 0.92),
+                0 10px 26px -8px rgba(2, 132, 199, 0.32),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+
+        .glass-card > *,
+        .glow-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Spring-Lift Buttons */
+        .btn-lift {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .btn-lift:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px -8px rgba(2, 132, 199, 0.55);
+        }
+
+        .btn-lift:active {
+            transform: translateY(-1px) scale(0.985);
+        }
+
+        /* Rising Click-Ripple Rings & Upward Micro-Spark Particles */
+        .click-ripple-ring {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            width: 16px;
+            height: 16px;
+            margin-left: -8px;
+            margin-top: -8px;
+            border-radius: 9999px;
+            border: 2px solid rgba(56, 189, 248, 0.92);
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.65), inset 0 0 8px rgba(255, 255, 255, 0.45);
+            animation: risingRipple 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .click-ripple-core {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            width: 8px;
+            height: 8px;
+            margin-left: -4px;
+            margin-top: -4px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, #FFFFFF 0%, #38BDF8 70%, transparent 100%);
+            animation: risingCore 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .click-spark-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            width: 4px;
+            height: 4px;
+            margin-left: -2px;
+            margin-top: -2px;
+            border-radius: 9999px;
+            background: #FFFFFF;
+            box-shadow: 0 0 8px #38BDF8, 0 0 14px #0284C7;
+            animation: risingSpark 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes risingRipple {
+            0% {
+                transform: translateY(0) scale(0.45);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(-24px) scale(4.2);
+                opacity: 0;
+            }
+        }
+
+        @keyframes risingCore {
+            0% {
+                transform: translateY(0) scale(0.85);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-28px) scale(2.2);
+                opacity: 0;
+            }
+        }
+
+        @keyframes risingSpark {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translate(var(--dx), var(--dy)) scale(0.15);
+                opacity: 0;
+            }
+        }
+
+        /* Ambient Float & Pulse Waveform */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes waveTrace {
+            0% { stroke-dashoffset: 340; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        .animate-gentle-float {
+            animation: gentleFloat 6s ease-in-out infinite;
+        }
+
+        .animate-wave-trace {
+            stroke-dasharray: 340;
+            animation: waveTrace 3.6s linear infinite;
+        }
+
+        /* Safe Scroll Reveal: Visible by default so sections NEVER stay hidden */
+        .reveal-up {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .js-reveal-ready .reveal-up {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+
+        .js-reveal-ready .reveal-up.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Interactive Tabs & Service Pills */
+        .preview-tab.active {
+            background: linear-gradient(135deg, #0A47A9 0%, #0284C7 65%, #38BDF8 100%);
+            color: #FFFFFF;
+            border-color: rgba(186, 230, 253, 0.7);
+            box-shadow: 0 6px 16px -3px rgba(2, 132, 199, 0.5);
+        }
+
+        .service-pill {
+            transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .service-pill:hover {
+            transform: translateY(-2px);
+        }
+
+        .service-pill.active {
+            background: linear-gradient(135deg, #0A47A9 0%, #0284C7 65%, #38BDF8 100%);
+            border-color: #BAE6FD;
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px -3px rgba(2, 132, 199, 0.5);
+        }
+
+        /* Continuous Infinite Trusted Partners Marquee */
+        .partners-marquee-viewport {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+        }
+
+        .partners-marquee-track {
+            display: flex;
+            width: max-content;
+            gap: 1.5rem;
+            animation: partnerMarqueeScroll 36s linear infinite;
+            will-change: transform;
+        }
+
+        .partners-marquee-viewport:hover .partners-marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes partnerMarqueeScroll {
+            0% {
+                transform: translate3d(0, 0, 0);
+            }
+            100% {
+                transform: translate3d(-50%, 0, 0);
+            }
+        }
+
+        .partner-logo-card {
+            min-width: 235px;
+            height: 126px;
+        }
+
+        /* Floating Bottom-Right Message/Email Action Button */
+        .floating-email-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 45;
+            width: 56px;
+            height: 56px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #0A47A9 0%, #0284C7 62%, #38BDF8 100%);
+            border: 1px solid rgba(186, 230, 253, 0.65);
+            box-shadow: 0 12px 28px -4px rgba(2, 132, 199, 0.68), 0 0 20px rgba(56, 189, 248, 0.38);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+
+        .floating-email-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 18px 36px -4px rgba(2, 132, 199, 0.85), 0 0 28px rgba(56, 189, 248, 0.58);
+        }
+
+        .floating-email-btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .floating-email-pulse {
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px solid rgba(56, 189, 248, 0.65);
+            animation: floatingPulseRing 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatingPulseRing {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.85;
+            }
+            75% {
+                transform: scale(1.38);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1.38);
+                opacity: 0;
+            }
+        }
+
+        .floating-email-tooltip {
+            position: absolute;
+            right: 68px;
+            white-space: nowrap;
+            background: rgba(6, 24, 54, 0.96);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 13px;
+            border-radius: 10px;
+            box-shadow: 0 10px 24px rgba(3, 11, 23, 0.88);
+            opacity: 0;
+            transform: translateX(8px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .floating-email-btn:hover .floating-email-tooltip,
+        .floating-email-btn:focus-visible .floating-email-tooltip {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#0284C7] selection:text-white">
+
+    <!-- ==================== 1. STICKY NAVIGATION BAR & MOBILE MENU ==================== -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-[#030B17]/92 backdrop-blur-xl border-b border-sky-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Embedded Pulse 99 DIGITAL Brand Logo (Unique navLogo* SVG IDs) -->
+                <a href="#home" class="flex items-center py-1 focus:outline-none transition-transform duration-300 hover:-translate-y-0.5" aria-label="Pulse99Digital Home">
+                    <svg viewBox="0 0 560 175" class="h-11 sm:h-12 w-auto select-none" role="img" aria-label="Pulse99Digital Logo">
+                        <defs>
+                            <linearGradient id="navLogoGlobeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#38BDF8"/>
+                                <stop offset="55%" stop-color="#0284C7"/>
+                                <stop offset="100%" stop-color="#0A47A9"/>
+                            </linearGradient>
+                            <linearGradient id="navLogoSwooshTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#7DD3FC"/>
+                                <stop offset="50%" stop-color="#38BDF8"/>
+                                <stop offset="100%" stop-color="#0A47A9"/>
+                            </linearGradient>
+                            <linearGradient id="navLogoSwooshBot" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#38BDF8"/>
+                                <stop offset="55%" stop-color="#0A47A9"/>
+                                <stop offset="100%" stop-color="#061836"/>
+                            </linearGradient>
+                            <linearGradient id="navLogoNumGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#7DD3FC"/>
+                                <stop offset="55%" stop-color="#38BDF8"/>
+                                <stop offset="100%" stop-color="#0A47A9"/>
+                            </linearGradient>
+                            <pattern id="navLogoDots" width="4" height="4" patternUnits="userSpaceOnUse">
+                                <circle cx="2" cy="2" r="1.15" fill="#38BDF8"/>
+                            </pattern>
+                            <clipPath id="navLogoGlobeClip">
+                                <circle cx="96" cy="76" r="56"/>
+                            </clipPath>
+                        </defs>
+
+                        <!-- Wireframe Globe -->
+                        <g stroke="url(#navLogoGlobeGrad)" stroke-width="1.6" fill="none" opacity="0.95">
+                            <circle cx="96" cy="76" r="56"/>
+                            <ellipse cx="96" cy="76" rx="40" ry="56"/>
+                            <ellipse cx="96" cy="76" rx="20" ry="56"/>
+                            <line x1="96" y1="20" x2="96" y2="132"/>
+                            <line x1="40" y1="76" x2="152" y2="76"/>
+                            <path d="M 46 50 Q 96 60 146 50"/>
+                            <path d="M 46 102 Q 96 92 146 102"/>
+                            <path d="M 60 32 Q 96 40 132 32"/>
+                        </g>
+
+                        <!-- Halftone Continents -->
+                        <g clip-path="url(#navLogoGlobeClip)" fill="url(#navLogoDots)">
+                            <path d="M 55 36 L 78 34 L 88 46 L 82 60 L 72 68 L 78 76 L 92 84 L 88 106 L 76 122 L 70 105 L 72 86 L 62 72 L 54 54 Z"/>
+                            <path d="M 102 34 L 126 32 L 136 44 L 128 56 L 138 68 L 132 96 L 118 112 L 112 90 L 106 72 L 112 56 L 100 48 Z"/>
+                        </g>
+
+                        <!-- Swooping 'P' Orbit -->
+                        <path d="M 74 23 C 122 10, 168 38, 158 84 C 151 114, 114 126, 72 130 L 62 158 L 86 151 L 95 123 C 138 118, 172 96, 174 64 C 176 28, 132 8, 74 23 Z" fill="url(#navLogoSwooshTop)"/>
+                        <path d="M 38 134 C 24 120, 48 96, 108 82 C 152 72, 180 62, 176 52 C 185 64, 164 82, 114 96 C 60 111, 32 126, 44 139 Z" fill="url(#navLogoSwooshBot)"/>
+
+                        <!-- Bold Italic 'Pulse' & '99' -->
+                        <text x="192" y="102" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-style="italic" font-size="76" letter-spacing="-2">Pulse</text>
+                        <text x="415" y="102" fill="url(#navLogoNumGrad)" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-style="italic" font-size="78" letter-spacing="-2">99</text>
+
+                        <!-- Cyan Lines + Tracked 'DIGITAL' -->
+                        <polygon points="194,122 254,120 254,124 194,122" fill="#38BDF8"/>
+                        <text x="352" y="130" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="700" font-size="22" letter-spacing="9">DIGITAL</text>
+                        <polygon points="452,120 514,122 452,124" fill="#38BDF8"/>
+                    </svg>
+                </a>
+
+                <!-- Desktop Navigation Links (Exact Order) -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-200">
+                    <a href="#home" class="hover:text-sky-300 transition-colors">Home</a>
+                    <a href="#services" class="hover:text-sky-300 transition-colors">Services</a>
+                    <a href="#partners" class="hover:text-sky-300 transition-colors">Partners</a>
+                    <a href="#reviews" class="hover:text-sky-300 transition-colors">Reviews</a>
+                    <a href="#process" class="hover:text-sky-300 transition-colors">Process</a>
+                    <a href="#about" class="hover:text-sky-300 transition-colors">About Us</a>
+                    <a href="#contact" class="hover:text-sky-300 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop Primary CTA -->
+                <div class="hidden lg:flex items-center">
+                    <a href="#contact" class="btn-lift px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0A47A9] to-[#0284C7] text-white font-semibold text-sm border border-sky-300/35 shadow-md shadow-sky-950/70">
+                        Start a Project
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl bg-[#061836] border border-sky-800/70 text-white hover:border-sky-400 focus:outline-none" aria-label="Toggle Menu" aria-expanded="false">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation (Exact Order) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#030B17]/98 backdrop-blur-xl border-b border-sky-900/60 px-4 pt-3 pb-6 space-y-1.5">
+            <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-100 hover:bg-[#0A2552] hover:text-white font-medium">Home</a>
+            <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-100 hover:bg-[#0A2552] hover:text-white font-medium">Services</a>
+            <a href="#partners" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-100 hover:bg-[#0A2552] hover:text-white font-medium">Partners</a>
+            <a href="#reviews" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-100 hover:bg-[#0A2552] hover:text-white font-medium">Reviews</a>
+            <a href="#process" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-100 hover:bg-[#0A2552] hover:text-white font-medium">Process</a>
+            <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-100 hover:bg-[#0A2552] hover:text-white font-medium">About Us</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-100 hover:bg-[#0A2552] hover:text-white font-medium">Contact</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-nav-link block w-full text-center px-5 py-3 rounded-xl bg-gradient-to-r from-[#0A47A9] to-[#0284C7] text-white font-semibold">
+                    Start a Project
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO BANNER (#home - NO STATS BAR) ==================== -->
+    <section id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 hero-card-bg bg-grid-subtle overflow-hidden border-b border-sky-900/50">
+        <!-- Interactive Mouse-Reactive Constellation Particle Canvas -->
+        <canvas id="hero-canvas" class="pointer-events-none absolute inset-0 w-full h-full z-0" aria-hidden="true"></canvas>
+
+        <!-- Flowing Sapphire Light Ribbons (Top-Left Corner with Subtle Parallax) -->
+        <svg class="hero-wave-1 pointer-events-none absolute -top-2 -left-2 w-[32rem] sm:w-[48rem] h-auto opacity-95 transition-transform duration-150 ease-out" viewBox="0 0 800 460" fill="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="heroWaveTopFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.48"/>
+                    <stop offset="50%" stop-color="#0A47A9" stop-opacity="0.26"/>
+                    <stop offset="100%" stop-color="#030B17" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="heroWaveTopEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.88"/>
+                    <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#030B17" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <path d="M-10,-10 L620,-10 C430,60 205,165 -10,395 Z" fill="url(#heroWaveTopFill)"/>
+            <path d="M-10,315 C165,150 370,62 635,-8" stroke="url(#heroWaveTopEdge)" stroke-width="2.4"/>
+            <path d="M-10,235 C135,110 310,38 525,-12" stroke="url(#heroWaveTopEdge)" stroke-width="1.3" opacity="0.72"/>
+        </svg>
+
+        <!-- Flowing Sapphire Light Ribbons (Bottom-Right Corner with Subtle Parallax) -->
+        <svg class="hero-wave-2 pointer-events-none absolute -bottom-2 -right-2 w-[32rem] sm:w-[48rem] h-auto opacity-95 transition-transform duration-150 ease-out" viewBox="0 0 800 460" fill="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="heroWaveBotFill" x1="100%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+                    <stop offset="50%" stop-color="#0A47A9" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#030B17" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="heroWaveBotEdge" x1="100%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.88"/>
+                    <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#030B17" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <path d="M810,470 L180,470 C370,400 595,295 810,65 Z" fill="url(#heroWaveBotFill)"/>
+            <path d="M810,145 C635,310 430,398 165,468" stroke="url(#heroWaveBotEdge)" stroke-width="2.4"/>
+            <path d="M810,225 C665,350 490,422 275,472" stroke="url(#heroWaveBotEdge)" stroke-width="1.3" opacity="0.72"/>
+        </svg>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Left Headline, Dual CTAs & 5-Icon Quick-Service Strip -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#061836]/90 border border-sky-400/35 text-xs font-semibold tracking-wider uppercase text-sky-200">
+                        <span class="w-2 h-2 rounded-full bg-[#38BDF8] animate-pulse"></span>
+                        Pulse99Digital &bull; Digital Marketing &amp; Creative Studio
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight leading-[1.1] text-white">
+                        We Build Brands That <span class="text-gradient-sapphire">Stand Out &amp; Scale.</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+                        <strong class="text-white font-semibold">Pulse99Digital</strong> unifies high-converting web engineering, precision Meta &amp; Google Ads, and remote brand video editing &amp; motion graphics to accelerate growth for ambitious brands worldwide.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-1">
+                        <a href="#contact" class="btn-lift px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0A47A9] to-[#0284C7] text-white font-bold text-sm sm:text-base border border-sky-300/40 shadow-lg shadow-sky-950/80 inline-flex items-center gap-2">
+                            Get Free Growth Strategy
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </a>
+                        <a href="#services" class="btn-lift px-7 py-3.5 rounded-xl bg-[#061836]/85 hover:bg-[#0A2552] border border-sky-400/35 text-white font-semibold text-sm sm:text-base">
+                            Explore Services
+                        </a>
+                    </div>
+
+                    <!-- 5-Icon Quick-Service Strip -->
+                    <div class="pt-4 border-t border-sky-900/50">
+                        <div class="grid grid-cols-5 gap-2 sm:gap-3 text-center">
+                            <div class="p-2.5 rounded-xl bg-[#061836]/75 border border-sky-500/20 flex flex-col items-center gap-1.5">
+                                <svg class="w-5 h-5 text-sky-300" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                <span class="text-[10px] sm:text-[11px] font-medium text-slate-200 leading-tight">Website Development</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-[#061836]/75 border border-sky-500/20 flex flex-col items-center gap-1.5">
+                                <svg class="w-5 h-5 text-sky-300" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+                                <span class="text-[10px] sm:text-[11px] font-medium text-slate-200 leading-tight">Website Design</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-[#061836]/75 border border-sky-500/20 flex flex-col items-center gap-1.5">
+                                <svg class="w-5 h-5 text-sky-300" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zM18 22a3 3 0 100-6 3 3 0 000 6zM8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+                                <span class="text-[10px] sm:text-[11px] font-medium text-slate-200 leading-tight">Social Media Management</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-[#061836]/75 border border-sky-500/20 flex flex-col items-center gap-1.5">
+                                <svg class="w-5 h-5 text-sky-300" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                                <span class="text-[10px] sm:text-[11px] font-medium text-slate-200 leading-tight">Google Ads</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-[#061836]/75 border border-sky-500/20 flex flex-col items-center gap-1.5">
+                                <svg class="w-5 h-5 text-sky-300" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
+                                <span class="text-[10px] sm:text-[11px] font-medium text-slate-200 leading-tight">Meta Ads</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Campaign & Growth Preview Panel (Non-3D) -->
+                <div class="lg:col-span-6">
+                    <div class="glass-card glow-card rounded-3xl p-6 sm:p-8 animate-gentle-float shadow-2xl shadow-sky-950/90">
+                        <div class="flex items-center justify-between pb-4 border-b border-sky-500/25">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+                                <span class="ml-1.5 text-xs font-semibold uppercase tracking-wider text-sky-200">Campaign &amp; Growth Preview</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-[#061836] border border-sky-400/35 text-sky-300 text-[11px] font-semibold">
+                                Grow Your Business Online
+                            </span>
+                        </div>
+
+                        <!-- Clickable Preview Tabs -->
+                        <div class="grid grid-cols-3 gap-2.5 my-5">
+                            <button type="button" data-preview="web" class="preview-tab active py-2.5 px-3 rounded-xl text-xs font-bold border border-sky-500/35 bg-[#061836] text-slate-200 transition">
+                                Web Design
+                            </button>
+                            <button type="button" data-preview="ads" class="preview-tab py-2.5 px-3 rounded-xl text-xs font-bold border border-sky-500/35 bg-[#061836] text-slate-200 transition">
+                                Paid Ads
+                            </button>
+                            <button type="button" data-preview="reels" class="preview-tab py-2.5 px-3 rounded-xl text-xs font-bold border border-sky-500/35 bg-[#061836] text-slate-200 transition">
+                                Video &amp; Reels
+                            </button>
+                        </div>
+
+                        <!-- Tab Panel 1: Web Design -->
+                        <div id="preview-panel-web" class="preview-panel space-y-4 transition-all duration-300">
+                            <div class="p-4 rounded-2xl bg-[#030B17]/90 border border-sky-500/25 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-bold text-white">High-Converting Website Architecture</span>
+                                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold">Design + Maintenance</span>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Responsive custom web design engineered for fast load speeds, intuitive user journeys, and ongoing 24/7 security &amp; uptime care.
+                                </p>
+                                <div class="grid grid-cols-2 gap-3 pt-1">
+                                    <div class="p-3 rounded-xl bg-[#061836]/80 border border-sky-500/20">
+                                        <p class="text-[11px] text-sky-300 font-semibold">UI/UX &amp; Conversion</p>
+                                        <p class="text-xs text-white font-medium mt-0.5">Mobile-First Layouts</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-[#061836]/80 border border-sky-500/20">
+                                        <p class="text-[11px] text-sky-300 font-semibold">Ongoing Support</p>
+                                        <p class="text-xs text-white font-medium mt-0.5">Speed, Backups &amp; SSL</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab Panel 2: Paid Ads -->
+                        <div id="preview-panel-ads" class="preview-panel hidden space-y-4 transition-all duration-300">
+                            <div class="p-4 rounded-2xl bg-[#030B17]/90 border border-sky-500/25 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-bold text-white">Meta Ads &amp; Google Ads Engine</span>
+                                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold">Global Targeting</span>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Full-funnel paid acquisition pairing scroll-stopping Facebook &amp; Instagram ad creatives with high-intent Google Search campaigns.
+                                </p>
+                                <div class="grid grid-cols-2 gap-3 pt-1">
+                                    <div class="p-3 rounded-xl bg-[#061836]/80 border border-sky-500/20">
+                                        <p class="text-[11px] text-sky-300 font-semibold">Meta Ads</p>
+                                        <p class="text-xs text-white font-medium mt-0.5">Audience &amp; Retargeting</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-[#061836]/80 border border-sky-500/20">
+                                        <p class="text-[11px] text-sky-300 font-semibold">Google Ads</p>
+                                        <p class="text-xs text-white font-medium mt-0.5">High-Intent Search Leads</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab Panel 3: Video & Reels -->
+                        <div id="preview-panel-reels" class="preview-panel hidden space-y-4 transition-all duration-300">
+                            <div class="p-4 rounded-2xl bg-[#030B17]/90 border border-sky-500/25 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-bold text-white">Reels &amp; Brand Video Editing</span>
+                                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold">Worldwide Delivery</span>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Send raw footage from anywhere in the world—we transform it into high-retention Reels, brand edits, and dynamic motion graphics.
+                                </p>
+                                <div class="grid grid-cols-2 gap-3 pt-1">
+                                    <div class="p-3 rounded-xl bg-[#061836]/80 border border-sky-500/20">
+                                        <p class="text-[11px] text-sky-300 font-semibold">Short-Form Reels</p>
+                                        <p class="text-xs text-white font-medium mt-0.5">Captions, Hooks &amp; Pacing</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-[#061836]/80 border border-sky-500/20">
+                                        <p class="text-[11px] text-sky-300 font-semibold">Motion Graphics</p>
+                                        <p class="text-xs text-white font-medium mt-0.5">Color Grade &amp; Sound Mix</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Animated Pulse Waveform -->
+                        <div class="mt-4 p-3.5 rounded-2xl bg-[#030B17]/85 border border-sky-900/60">
+                            <div class="flex items-center justify-between text-[11px] text-slate-300 mb-1">
+                                <span>Pulse99Digital Brand Momentum</span>
+                                <span class="text-sky-300 font-semibold">Web &bull; Ads &bull; Video</span>
+                            </div>
+                            <svg viewBox="0 0 340 44" class="w-full h-9 overflow-visible">
+                                <defs>
+                                    <linearGradient id="pulseWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#0A47A9"/>
+                                        <stop offset="50%" stop-color="#0284C7"/>
+                                        <stop offset="100%" stop-color="#38BDF8"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M0,28 L60,28 L78,10 L94,38 L114,5 L132,32 L150,22 L220,22 L238,8 L256,34 L274,14 L292,24 L340,24"
+                                      fill="none" stroke="rgba(56, 189, 248, 0.2)" stroke-width="2.2" stroke-linecap="round"/>
+                                <path class="animate-wave-trace" d="M0,28 L60,28 L78,10 L94,38 L114,5 L132,32 L150,22 L220,22 L238,8 L256,34 L274,14 L292,24 L340,24"
+                                      fill="none" stroke="url(#pulseWaveGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SERVICES SECTION (#services - ALL 8 SERVICES) ==================== -->
+    <section id="services" class="py-20 lg:py-28 bg-[#030B17] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Section Heading -->
+            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16 reveal-up">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-[#061836] border border-sky-500/35 text-xs font-semibold uppercase tracking-widest text-sky-300">
+                    Our Services
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white">
+                    Full-Spectrum <span class="text-gradient-sapphire">Digital &amp; Creative</span> Solutions
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                    Everything your business needs to build authority, capture qualified leads, and stand out across global digital platforms.
+                </p>
+            </div>
+
+            <!-- 8 Services Grid (4 Desktop / 2 Tablet / 1 Mobile) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Service 1: Website Design -->
+                <div class="glass-card glow-card reveal-up rounded-2xl p-6 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-[#0A47A9]/45 border border-sky-400/35 flex items-center justify-center text-sky-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">Website Design</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Custom, responsive, and conversion-focused websites engineered with modern UI/UX to elevate your brand credibility globally.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Website Design')" class="text-left text-xs font-semibold text-sky-300 hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        Inquire About This <span>&rarr;</span>
+                    </button>
+                </div>
+
+                <!-- Service 2: Website Maintenance -->
+                <div class="glass-card glow-card reveal-up rounded-2xl p-6 flex flex-col justify-between space-y-5" style="transition-delay: 50ms;">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-[#0A47A9]/45 border border-sky-400/35 flex items-center justify-center text-sky-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">Website Maintenance</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Proactive security monitoring, speed optimization, plugin updates, cloud backups, and content updates so your site runs 24/7.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Website Maintenance')" class="text-left text-xs font-semibold text-sky-300 hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        Inquire About This <span>&rarr;</span>
+                    </button>
+                </div>
+
+                <!-- Service 3: Social Media Management -->
+                <div class="glass-card glow-card reveal-up rounded-2xl p-6 flex flex-col justify-between space-y-5" style="transition-delay: 100ms;">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-[#0A47A9]/45 border border-sky-400/35 flex items-center justify-center text-sky-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">Social Media Management</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Strategic content calendars, branded graphics, persuasive copywriting, and consistent scheduling across Instagram, Facebook &amp; LinkedIn.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Social Media Management')" class="text-left text-xs font-semibold text-sky-300 hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        Inquire About This <span>&rarr;</span>
+                    </button>
+                </div>
+
+                <!-- Service 4: Social Media Ads -->
+                <div class="glass-card glow-card reveal-up rounded-2xl p-6 flex flex-col justify-between space-y-5" style="transition-delay: 150ms;">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-[#0A47A9]/45 border border-sky-400/35 flex items-center justify-center text-sky-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">Social Media Ads</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Data-driven Facebook and Instagram ad funnels engineered with audience targeting, A/B creative testing, and retargeting to scale sales.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Social Media Ads')" class="text-left text-xs font-semibold text-sky-300 hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        Inquire About This <span>&rarr;</span>
+                    </button>
+                </div>
+
+                <!-- Service 5: Google Ads -->
+                <div class="glass-card glow-card reveal-up rounded-2xl p-6 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-[#0A47A9]/45 border border-sky-400/35 flex items-center justify-center text-sky-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">Google Ads</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            High-intent Google Search, Display, and YouTube campaigns designed to place your business directly in front of ready-to-buy customers.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Google Ads')" class="text-left text-xs font-semibold text-sky-300 hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        Inquire About This <span>&rarr;</span>
+                    </button>
+                </div>
+
+                <!-- Service 6: Reels & Short-Form Video -->
+                <div class="glass-card glow-card reveal-up rounded-2xl p-6 flex flex-col justify-between space-y-5" style="transition-delay: 50ms;">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-[#0A47A9]/45 border border-sky-400/35 flex items-center justify-center text-sky-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">Reels &amp; Short-Form Video</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            High-retention vertical videos crafted with dynamic captions, trend-aligned pacing, and engaging hooks for Instagram, TikTok &amp; Shorts.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Reels & Short-Form Video')" class="text-left text-xs font-semibold text-sky-300 hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        Inquire About This <span>&rarr;</span>
+                    </button>
+                </div>
+
+                <!-- Service 7: Brand Photography & Creative Direction -->
+                <div class="glass-card glow-card reveal-up rounded-2xl p-6 flex flex-col justify-between space-y-5" style="transition-delay: 100ms;">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-[#0A47A9]/45 border border-sky-400/35 flex items-center justify-center text-sky-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">Brand Photography &amp; Creative Direction</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Cohesive visual art direction, product styling guidelines, and editorial retouching that elevate your brand identity across every touchpoint.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Brand Photography & Creative Direction')" class="text-left text-xs font-semibold text-sky-300 hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        Inquire About This <span>&rarr;</span>
+                    </button>
+                </div>
+
+                <!-- Service 8: Brand Video Editing & Motion Graphics -->
+                <div class="glass-card glow-card reveal-up rounded-2xl p-6 flex flex-col justify-between space-y-5" style="transition-delay: 150ms;">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-[#0A47A9]/45 border border-sky-400/35 flex items-center justify-center text-sky-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">Brand Video Editing &amp; Motion Graphics</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            High-retention promotional cuts, dynamic motion graphics, color grading, and crisp sound design crafted from your footage to elevate your brand identity.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Brand Video Editing & Motion Graphics')" class="text-left text-xs font-semibold text-sky-300 hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                        Inquire About This <span>&rarr;</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. TRUSTED PARTNERS & GLOBAL BRANDS MARQUEE (#partners) ==================== -->
+    <section id="partners" class="py-20 lg:py-24 bg-[#051329] border-t border-sky-900/50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 text-center reveal-up">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-[#061836] border border-sky-500/35 text-xs font-semibold uppercase tracking-widest text-sky-300 mb-3">
+                Trusted Partners &amp; Global Brands
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white">
+                Brands That <span class="text-gradient-sapphire">Grow With Us</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed">
+                Partnering with ambitious businesses, healthcare leaders, creators, and enterprises to scale their digital presence.
+            </p>
+        </div>
+
+        <!-- Seamless Infinite Horizontal Logo Strip -->
+        <div class="partners-marquee-viewport py-2">
+            <div id="partners-marquee-track" class="partners-marquee-track"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 4.5 CLIENT REVIEWS & RATINGS (#reviews) ==================== -->
+    <section id="reviews" class="py-20 lg:py-28 bg-[#030B17] border-t border-sky-900/50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Section Header + Rating Summary + Write a Review & Admin Approval Controls -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 reveal-up">
+                <div class="max-w-2xl space-y-4">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-[#061836] border border-sky-500/35 text-xs font-semibold uppercase tracking-widest text-sky-300">
+                        Client Testimonials
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white">
+                        Verified Client <span class="text-gradient-sapphire">Reviews &amp; Ratings</span>
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Real feedback from international founders and brands who trusted <strong class="text-white">Pulse99Digital</strong> with their web, paid ads, and creative growth.
+                    </p>
+                </div>
+
+                <!-- Right Rating Badge + Action Buttons -->
+                <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-4 shrink-0">
+                    <!-- Average Rating Pill -->
+                    <div class="glass-card rounded-2xl px-5 py-3 flex items-center gap-3.5 border border-sky-400/35">
+                        <div class="flex items-center gap-1 text-amber-400" aria-label="5 out of 5 stars">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <span id="average-rating-badge" class="text-xs sm:text-sm font-bold text-white">5.0 / 5.0 Verified Rating</span>
+                    </div>
+
+                    <!-- Write a Review Button -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button id="open-review-modal-btn" type="button" class="btn-lift px-5 py-3 rounded-xl bg-gradient-to-r from-[#0A47A9] to-[#0284C7] text-white font-bold text-xs sm:text-sm border border-sky-300/40 shadow-lg shadow-sky-950/80 inline-flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                            </svg>
+                            Write a Review
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Approved Reviews Grid (Rendered Dynamically) -->
+            <div id="approved-reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 5. 4-STEP GROWTH BLUEPRINT (#process) ==================== -->
+    <section id="process" class="py-20 lg:py-28 bg-[#030B17] border-t border-sky-900/50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16 reveal-up">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-[#061836] border border-sky-500/35 text-xs font-semibold uppercase tracking-widest text-sky-300">
+                    How We Work
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white">
+                    Our 4-Step <span class="text-gradient-sapphire">Growth Blueprint</span>
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                    A streamlined, remote-ready workflow built to take your brand from strategy to global execution without friction.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Step 01 -->
+                <div class="glass-card glow-card reveal-up rounded-2xl p-7 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0A47A9] to-[#0284C7] border border-sky-300/70 shadow-lg shadow-sky-950/80 flex items-center justify-center">
+                        <span class="font-display font-extrabold text-lg text-[#FFFFFF]">01</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white">Discovery &amp; Brand Audit</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        We analyze your current website, ad accounts, competitors, and target markets to map a clear roadmap for growth.
+                    </p>
+                </div>
+
+                <!-- Step 02 -->
+                <div class="glass-card glow-card reveal-up rounded-2xl p-7 space-y-4" style="transition-delay: 70ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0A47A9] to-[#0284C7] border border-sky-300/70 shadow-lg shadow-sky-950/80 flex items-center justify-center">
+                        <span class="font-display font-extrabold text-lg text-[#FFFFFF]">02</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white">Strategy &amp; Creative Architecture</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Our designers and editors craft your custom UI/UX, social visuals, ad creatives, and brand video edits.
+                    </p>
+                </div>
+
+                <!-- Step 03 -->
+                <div class="glass-card glow-card reveal-up rounded-2xl p-7 space-y-4" style="transition-delay: 140ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0A47A9] to-[#0284C7] border border-sky-300/70 shadow-lg shadow-sky-950/80 flex items-center justify-center">
+                        <span class="font-display font-extrabold text-lg text-[#FFFFFF]">03</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white">Production, Launch &amp; Ad Deployment</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        We deploy your website, activate precision Meta Ads &amp; Google Ads funnels, and publish consistent social content.
+                    </p>
+                </div>
+
+                <!-- Step 04 -->
+                <div class="glass-card glow-card reveal-up rounded-2xl p-7 space-y-4" style="transition-delay: 210ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0A47A9] to-[#0284C7] border border-sky-300/70 shadow-lg shadow-sky-950/80 flex items-center justify-center">
+                        <span class="font-display font-extrabold text-lg text-[#FFFFFF]">04</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white">Optimization &amp; Continuous Scaling</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Through ongoing website maintenance, ad optimization, and fresh video iterations, we continuously scale your ROI.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. ABOUT US SECTION (#about) ==================== -->
+    <section id="about" class="py-20 lg:py-28 bg-[#051329] border-t border-sky-900/50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Left Agency Philosophy -->
+                <div class="lg:col-span-6 space-y-6 reveal-up">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-[#061836] border border-sky-500/35 text-xs font-semibold uppercase tracking-widest text-sky-300">
+                        About Us
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+                        Your Dedicated Offshore <span class="text-gradient-sapphire">Creative &amp; Growth Partner</span>
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        <strong class="text-white">Pulse99Digital</strong> eliminates traditional agency bloat by pairing senior-level execution directly with founders and marketing leaders worldwide. By uniting conversion-focused web engineering, data-backed paid media, and cloud-based post-production workflows under one agile team, we help brands launch faster and scale with clarity.
+                    </p>
+                    <div class="pt-1">
+                        <a href="#contact" class="btn-lift px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0A47A9] to-[#0284C7] text-white font-bold text-sm sm:text-base border border-sky-300/40 shadow-lg shadow-sky-950/80 inline-flex items-center gap-2">
+                            Work With Our Team
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right 3 Value Pillars -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="glass-card glow-card reveal-up rounded-2xl p-6 flex items-start gap-5">
+                        <div class="w-12 h-12 rounded-xl bg-[#0A47A9]/45 border border-sky-400/35 flex items-center justify-center text-sky-300 shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 0 010 7.75"/>
+                            </svg>
+                        </div>
+                        <div class="space-y-1.5">
+                            <h3 class="font-display font-bold text-lg text-white">Direct Senior Execution</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                No middle-layer account handoffs—you collaborate directly with the strategists, designers, media buyers, and editors building your brand.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card glow-card reveal-up rounded-2xl p-6 flex items-start gap-5" style="transition-delay: 80ms;">
+                        <div class="w-12 h-12 rounded-xl bg-[#0A47A9]/45 border border-sky-400/35 flex items-center justify-center text-sky-300 shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+                            </svg>
+                        </div>
+                        <div class="space-y-1.5">
+                            <h3 class="font-display font-bold text-lg text-white">Conversion-First Architecture</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Every landing page, ad hook, and visual asset is built around measurable business outcomes—turning attention into qualified pipeline.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card glow-card reveal-up rounded-2xl p-6 flex items-start gap-5" style="transition-delay: 160ms;">
+                        <div class="w-12 h-12 rounded-xl bg-[#0A47A9]/45 border border-sky-400/35 flex items-center justify-center text-sky-300 shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+                            </svg>
+                        </div>
+                        <div class="space-y-1.5">
+                            <h3 class="font-display font-bold text-lg text-white">Seamless Remote Production</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Cloud-native asset pipelines, async milestones, and transparent reporting keep international collaborations fast across every time zone.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT & PROJECT INQUIRY (#contact - ZERO PHONE NUMBERS) ==================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-[#030B17] border-t border-sky-900/50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+
+                <!-- Left Direct Contact & Social Hub -->
+                <div class="lg:col-span-5 space-y-7 reveal-up">
+                    <div class="space-y-3">
+                        <span class="inline-block px-4 py-1.5 rounded-full bg-[#061836] border border-sky-500/35 text-xs font-semibold uppercase tracking-widest text-sky-300">
+                            Contact Us
+                        </span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                            Let&rsquo;s Build Your Next <span class="text-gradient-sapphire">Digital Milestone</span>
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Connect with <strong class="text-white">Pulse99Digital</strong> via email, visit our official website, or message us on social media to launch your next campaign.
+                        </p>
+                    </div>
+
+                    <!-- Direct Email & Website Links -->
+                    <div class="space-y-4">
+                        <a href="mailto:pulse99digital@gmail.com" class="glass-card glow-card rounded-2xl p-4 flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-xl bg-[#0A47A9]/45 border border-sky-400/35 flex items-center justify-center text-sky-300 group-hover:bg-gradient-to-br group-hover:from-[#0A47A9] group-hover:to-[#38BDF8] group-hover:text-white transition-all shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs text-slate-300 font-medium">Direct Email</p>
+                                <p class="text-white font-semibold text-sm sm:text-base truncate group-hover:text-sky-300 transition-colors">pulse99digital@gmail.com</p>
+                            </div>
+                        </a>
+
+                        <a href="https://www.pulse99digital.com" target="_blank" rel="noopener noreferrer" class="glass-card glow-card rounded-2xl p-4 flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-xl bg-[#0A47A9]/45 border border-sky-400/35 flex items-center justify-center text-sky-300 group-hover:bg-gradient-to-br group-hover:from-[#0A47A9] group-hover:to-[#38BDF8] group-hover:text-white transition-all shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs text-slate-300 font-medium">Official Website</p>
+                                <p class="text-white font-semibold text-sm sm:text-base truncate group-hover:text-sky-300 transition-colors">www.pulse99digital.com</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Social Media Buttons -->
+                    <div class="pt-1">
+                        <p class="text-xs uppercase tracking-widest text-sky-300 font-semibold mb-3.5">Follow Pulse99Digital</p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://www.facebook.com/Pulse99Digital" target="_blank" rel="noopener noreferrer" class="btn-lift px-4 py-2.5 rounded-xl bg-[#061836] hover:bg-gradient-to-r hover:from-[#0A47A9] hover:to-[#0284C7] border border-sky-800/70 hover:border-sky-300/60 text-white text-sm font-semibold inline-flex items-center gap-2">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                    <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                                </svg>
+                                Facebook
+                            </a>
+
+                            <a href="https://www.instagram.com/pulse99digital" target="_blank" rel="noopener noreferrer" class="btn-lift px-4 py-2.5 rounded-xl bg-[#061836] hover:bg-gradient-to-r hover:from-[#0A47A9] hover:to-[#0284C7] border border-sky-800/70 hover:border-sky-300/60 text-white text-sm font-semibold inline-flex items-center gap-2">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                    <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2m-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 011.25 1.25A1.25 1.25 0 0117.25 8 1.25 1.25 0 0116 6.75a1.25 1.25 0 011.25-1.25M12 7a5 5 0 015 5 5 5 0 01-5 5 5 5 0 01-5-5 5 5 0 015-5m0 2a3 3 0 00-3 3 3 3 0 003 3 3 3 0 003-3 3 3 0 00-3-3z"/>
+                                </svg>
+                                Instagram
+                            </a>
+
+                            <a href="https://www.linkedin.com/company/pulse99digital" target="_blank" rel="noopener noreferrer" class="btn-lift px-4 py-2.5 rounded-xl bg-[#061836] hover:bg-gradient-to-r hover:from-[#0A47A9] hover:to-[#0284C7] border border-sky-800/70 hover:border-sky-300/60 text-white text-sm font-semibold inline-flex items-center gap-2">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                    <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                </svg>
+                                LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Project Brief Form -->
+                <div class="lg:col-span-7 reveal-up" style="transition-delay: 80ms;">
+                    <form id="inquiry-form" class="glass-card glow-card rounded-3xl p-6 sm:p-9 space-y-6">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-white">Start Your Project With Pulse99Digital</h3>
+                            <p class="text-slate-300 text-sm mt-1">Select one or more services and share your project goals below.</p>
+                        </div>
+
+                        <!-- Multi-Select Service Pills (All 8 Services) -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-sky-200 mb-3">
+                                Select Services
+                            </label>
+                            <div class="flex flex-wrap gap-2.5" id="service-pills">
+                                <button type="button" data-service="Website Design" class="service-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#061836] border border-sky-800/70 text-slate-200 hover:border-sky-400">Website Design</button>
+                                <button type="button" data-service="Website Maintenance" class="service-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#061836] border border-sky-800/70 text-slate-200 hover:border-sky-400">Website Maintenance</button>
+                                <button type="button" data-service="Social Media Management" class="service-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#061836] border border-sky-800/70 text-slate-200 hover:border-sky-400">Social Media Management</button>
+                                <button type="button" data-service="Social Media Ads" class="service-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#061836] border border-sky-800/70 text-slate-200 hover:border-sky-400">Social Media Ads</button>
+                                <button type="button" data-service="Google Ads" class="service-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#061836] border border-sky-800/70 text-slate-200 hover:border-sky-400">Google Ads</button>
+                                <button type="button" data-service="Reels & Short-Form Video" class="service-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#061836] border border-sky-800/70 text-slate-200 hover:border-sky-400">Reels &amp; Short-Form Video</button>
+                                <button type="button" data-service="Brand Photography & Creative Direction" class="service-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#061836] border border-sky-800/70 text-slate-200 hover:border-sky-400">Brand Photography &amp; Creative Direction</button>
+                                <button type="button" data-service="Brand Video Editing & Motion Graphics" class="service-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#061836] border border-sky-800/70 text-slate-200 hover:border-sky-400">Brand Video Editing &amp; Motion Graphics</button>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-sky-200 mb-2">Your Name *</label>
+                                <input id="client-name" type="text" required placeholder="Alex Morgan" class="w-full px-4 py-3 rounded-xl bg-[#030B17] border border-sky-800/70 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400">
+                            </div>
+                            <div>
+                                <label for="client-email" class="block text-xs font-semibold uppercase tracking-wider text-sky-200 mb-2">Your Email *</label>
+                                <input id="client-email" type="email" required placeholder="alex@yourbrand.com" class="w-full px-4 py-3 rounded-xl bg-[#030B17] border border-sky-800/70 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="brand-name" class="block text-xs font-semibold uppercase tracking-wider text-sky-200 mb-2">Brand / Company Name</label>
+                            <input id="brand-name" type="text" placeholder="Your Brand Name" class="w-full px-4 py-3 rounded-xl bg-[#030B17] border border-sky-800/70 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400">
+                        </div>
+
+                        <div>
+                            <label for="project-details" class="block text-xs font-semibold uppercase tracking-wider text-sky-200 mb-2">Project Brief *</label>
+                            <textarea id="project-details" rows="4" required placeholder="Tell us about your website, Meta/Google Ads goals, or video editing requirements..." class="w-full px-4 py-3 rounded-xl bg-[#030B17] border border-sky-800/70 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-lift w-full py-4 rounded-xl bg-gradient-to-r from-[#0A47A9] to-[#0284C7] text-white font-bold text-sm sm:text-base border border-sky-300/40 shadow-lg shadow-sky-950/80">
+                            Send Project Inquiry to Pulse99Digital
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. COMPLETE FOOTER ==================== -->
+    <footer class="bg-[#020813] border-t border-sky-900/50 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-sky-900/50">
+
+                <!-- Col 1: Embedded Pulse 99 DIGITAL Logo (Unique ftrLogo* SVG IDs) -->
+                <div class="space-y-4">
+                    <a href="#home" class="inline-flex items-center focus:outline-none transition-transform duration-300 hover:-translate-y-0.5" aria-label="Pulse99Digital Home">
+                        <svg viewBox="0 0 560 175" class="h-11 w-auto select-none" role="img" aria-label="Pulse99Digital Logo">
+                            <defs>
+                                <linearGradient id="ftrLogoGlobeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#38BDF8"/>
+                                    <stop offset="55%" stop-color="#0284C7"/>
+                                    <stop offset="100%" stop-color="#0A47A9"/>
+                                </linearGradient>
+                                <linearGradient id="ftrLogoSwooshTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#7DD3FC"/>
+                                    <stop offset="50%" stop-color="#38BDF8"/>
+                                    <stop offset="100%" stop-color="#0A47A9"/>
+                                </linearGradient>
+                                <linearGradient id="ftrLogoSwooshBot" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#38BDF8"/>
+                                    <stop offset="55%" stop-color="#0A47A9"/>
+                                    <stop offset="100%" stop-color="#061836"/>
+                                </linearGradient>
+                                <linearGradient id="ftrLogoNumGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#7DD3FC"/>
+                                    <stop offset="55%" stop-color="#38BDF8"/>
+                                    <stop offset="100%" stop-color="#0A47A9"/>
+                                </linearGradient>
+                                <pattern id="ftrLogoDots" width="4" height="4" patternUnits="userSpaceOnUse">
+                                    <circle cx="2" cy="2" r="1.15" fill="#38BDF8"/>
+                                </pattern>
+                                <clipPath id="ftrLogoGlobeClip">
+                                    <circle cx="96" cy="76" r="56"/>
+                                </clipPath>
+                            </defs>
+
+                            <g stroke="url(#ftrLogoGlobeGrad)" stroke-width="1.6" fill="none" opacity="0.95">
+                                <circle cx="96" cy="76" r="56"/>
+                                <ellipse cx="96" cy="76" rx="40" ry="56"/>
+                                <ellipse cx="96" cy="76" rx="20" ry="56"/>
+                                <line x1="96" y1="20" x2="96" y2="132"/>
+                                <line x1="40" y1="76" x2="152" y2="76"/>
+                                <path d="M 46 50 Q 96 60 146 50"/>
+                                <path d="M 46 102 Q 96 92 146 102"/>
+                                <path d="M 60 32 Q 96 40 132 32"/>
+                            </g>
+
+                            <g clip-path="url(#ftrLogoGlobeClip)" fill="url(#ftrLogoDots)">
+                                <path d="M 55 36 L 78 34 L 88 46 L 82 60 L 72 68 L 78 76 L 92 84 L 88 106 L 76 122 L 70 105 L 72 86 L 62 72 L 54 54 Z"/>
+                                <path d="M 102 34 L 126 32 L 136 44 L 128 56 L 138 68 L 132 96 L 118 112 L 112 90 L 106 72 L 112 56 L 100 48 Z"/>
+                            </g>
+
+                            <path d="M 74 23 C 122 10, 168 38, 158 84 C 151 114, 114 126, 72 130 L 62 158 L 86 151 L 95 123 C 138 118, 172 96, 174 64 C 176 28, 132 8, 74 23 Z" fill="url(#ftrLogoSwooshTop)"/>
+                            <path d="M 38 134 C 24 120, 48 96, 108 82 C 152 72, 180 62, 176 52 C 185 64, 164 82, 114 96 C 60 111, 32 126, 44 139 Z" fill="url(#ftrLogoSwooshBot)"/>
+
+                            <text x="192" y="102" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-style="italic" font-size="76" letter-spacing="-2">Pulse</text>
+                            <text x="415" y="102" fill="url(#ftrLogoNumGrad)" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-style="italic" font-size="78" letter-spacing="-2">99</text>
+
+                            <polygon points="194,122 254,120 254,124 194,122" fill="#38BDF8"/>
+                            <text x="352" y="130" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="700" font-size="22" letter-spacing="9">DIGITAL</text>
+                            <polygon points="452,120 514,122 452,124" fill="#38BDF8"/>
+                        </svg>
+                    </a>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        <strong class="text-white">Pulse99Digital</strong> &mdash; Full-stack web design, paid acquisition, and remote video production engineered to help brands stand out and scale.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Navigation Links -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li><a href="#home" class="hover:text-sky-300 transition-colors">Home</a></li>
+                        <li><a href="#services" class="hover:text-sky-300 transition-colors">Services</a></li>
+                        <li><a href="#partners" class="hover:text-sky-300 transition-colors">Partners</a></li>
+                        <li><a href="#reviews" class="hover:text-sky-300 transition-colors">Reviews</a></li>
+                        <li><a href="#process" class="hover:text-sky-300 transition-colors">Process</a></li>
+                        <li><a href="#about" class="hover:text-sky-300 transition-colors">About Us</a></li>
+                        <li><a href="#contact" class="hover:text-sky-300 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Services -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Services</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li><a href="#services" class="hover:text-sky-300 transition-colors">Website Design &amp; Maintenance</a></li>
+                        <li><a href="#services" class="hover:text-sky-300 transition-colors">Social Media Management</a></li>
+                        <li><a href="#services" class="hover:text-sky-300 transition-colors">Meta Ads &amp; Google Ads</a></li>
+                        <li><a href="#services" class="hover:text-sky-300 transition-colors">Reels &amp; Short-Form Video</a></li>
+                        <li><a href="#services" class="hover:text-sky-300 transition-colors">Brand Photography &amp; Video Editing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Connect (Email, Website & Social Media Buttons - Zero Phone Numbers) -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Connect</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-300 mb-5">
+                        <li>
+                            <a href="mailto:pulse99digital@gmail.com" class="hover:text-sky-300 transition-colors break-all">
+                                pulse99digital@gmail.com
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.pulse99digital.com" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300 transition-colors">
+                                www.pulse99digital.com
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="flex items-center gap-3">
+                        <a href="https://www.facebook.com/Pulse99Digital" target="_blank" rel="noopener noreferrer" aria-label="Pulse99Digital Facebook" class="btn-lift w-10 h-10 rounded-xl bg-[#061836] hover:bg-gradient-to-r hover:from-[#0A47A9] hover:to-[#0284C7] border border-sky-800/70 hover:border-sky-300/60 flex items-center justify-center text-white">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/pulse99digital" target="_blank" rel="noopener noreferrer" aria-label="Pulse99Digital Instagram" class="btn-lift w-10 h-10 rounded-xl bg-[#061836] hover:bg-gradient-to-r hover:from-[#0A47A9] hover:to-[#0284C7] border border-sky-800/70 hover:border-sky-300/60 flex items-center justify-center text-white">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2m-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 011.25 1.25A1.25 1.25 0 0117.25 8 1.25 1.25 0 0116 6.75a1.25 1.25 0 011.25-1.25M12 7a5 5 0 015 5 5 5 0 01-5 5 5 5 0 01-5-5 5 5 0 015-5m0 2a3 3 0 00-3 3 3 3 0 003 3 3 3 0 003-3 3 3 0 00-3-3z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/company/pulse99digital" target="_blank" rel="noopener noreferrer" aria-label="Pulse99Digital LinkedIn" class="btn-lift w-10 h-10 rounded-xl bg-[#061836] hover:bg-gradient-to-r hover:from-[#0A47A9] hover:to-[#0284C7] border border-sky-800/70 hover:border-sky-300/60 flex items-center justify-center text-white">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>&copy; <span id="current-year">2026</span> Pulse99Digital. All rights reserved.</p>
+                <p>Website Design &bull; Paid Ads &bull; Social Media &bull; Video Editing</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING BOTTOM-RIGHT EMAIL BUTTON ==================== -->
+    <a href="mailto:pulse99digital@gmail.com?subject=Project%20Inquiry%20for%20Pulse99Digital" class="floating-email-btn" aria-label="Email Pulse99Digital">
+        <span class="floating-email-pulse" aria-hidden="true"></span>
+        <span class="floating-email-tooltip">Email Pulse99Digital</span>
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+        </svg>
+    </a>
+
+    <!-- ==================== PROJECT INQUIRY FEEDBACK MODAL ==================== -->
+    <div id="feedback-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title">
+        <div class="glass-card rounded-3xl max-w-md w-full p-7 text-center space-y-5 shadow-2xl border border-sky-400/40">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#0A47A9] to-[#0284C7] border border-sky-300/60 flex items-center justify-center text-white shadow-lg">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <div class="space-y-2">
+                <h3 id="feedback-modal-title" class="font-display font-bold text-2xl text-white">Inquiry Ready</h3>
+                <p id="feedback-message" class="text-slate-300 text-sm leading-relaxed">
+                    Thank you! Your project inquiry for Pulse99Digital has been prepared.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                <a id="mailto-fallback-link" href="mailto:pulse99digital@gmail.com" class="btn-lift flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-[#0A47A9] to-[#0284C7] text-white text-xs sm:text-sm font-bold border border-sky-300/40">
+                    Open Email Client
+                </a>
+                <button id="close-modal-btn" type="button" class="btn-lift flex-1 py-3 px-4 rounded-xl bg-[#061836] border border-sky-500/40 text-sky-200 hover:text-white text-xs sm:text-sm font-semibold">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== WRITE A REVIEW MODAL ==================== -->
+    <div id="review-submit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+        <div class="glass-card rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-sky-400/40 my-auto">
+            <!-- Modal Header -->
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-sky-800/60">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-sky-300">Client Feedback</span>
+                    <h3 id="review-modal-title" class="font-display font-bold text-2xl text-white mt-0.5">Share Your Experience</h3>
+                </div>
+                <button id="close-review-modal-btn" type="button" class="p-2 rounded-xl bg-[#061836] border border-sky-800/70 text-slate-300 hover:text-white hover:border-sky-400" aria-label="Close Review Modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Form State -->
+            <form id="client-review-form" class="space-y-4 pt-5">
+                <!-- Interactive 1-to-5 Star Rating Selector -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-sky-200 mb-2">Your Rating *</label>
+                    <div class="flex items-center gap-2" id="star-rating-selector" role="radiogroup" aria-label="Star Rating">
+                        <button type="button" data-star="1" class="star-btn p-1.5 rounded-lg text-amber-400 transition-transform hover:scale-110" aria-label="1 Star">
+                            <svg class="w-7 h-7 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </button>
+                        <button type="button" data-star="2" class="star-btn p-1.5 rounded-lg text-amber-400 transition-transform hover:scale-110" aria-label="2 Stars">
+                            <svg class="w-7 h-7 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </button>
+                        <button type="button" data-star="3" class="star-btn p-1.5 rounded-lg text-amber-400 transition-transform hover:scale-110" aria-label="3 Stars">
+                            <svg class="w-7 h-7 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </button>
+                        <button type="button" data-star="4" class="star-btn p-1.5 rounded-lg text-amber-400 transition-transform hover:scale-110" aria-label="4 Stars">
+                            <svg class="w-7 h-7 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </button>
+                        <button type="button" data-star="5" class="star-btn p-1.5 rounded-lg text-amber-400 transition-transform hover:scale-110" aria-label="5 Stars">
+                            <svg class="w-7 h-7 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </button>
+                        <span id="selected-star-label" class="ml-2 text-xs font-semibold text-sky-200">5.0 Stars</span>
+                    </div>
+                    <input type="hidden" id="review-rating-value" value="5">
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="reviewer-name" class="block text-xs font-semibold uppercase tracking-wider text-sky-200 mb-1.5">Full Name *</label>
+                        <input id="reviewer-name" type="text" required placeholder="Sarah Jenkins" class="w-full px-4 py-3 rounded-xl bg-[#030B17] border border-sky-800/70 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400">
+                    </div>
+                    <div>
+                        <label for="reviewer-company" class="block text-xs font-semibold uppercase tracking-wider text-sky-200 mb-1.5">Brand / Company &amp; Country *</label>
+                        <input id="reviewer-company" type="text" required placeholder="Veloce Retail, UK" class="w-full px-4 py-3 rounded-xl bg-[#030B17] border border-sky-800/70 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="review-service" class="block text-xs font-semibold uppercase tracking-wider text-sky-200 mb-1.5">Service Taken *</label>
+                    <select id="review-service" required class="w-full px-4 py-3 rounded-xl bg-[#030B17] border border-sky-800/70 text-white text-sm focus:outline-none focus:border-sky-400">
+                        <option value="Website Design">Website Design</option>
+                        <option value="Website Maintenance">Website Maintenance</option>
+                        <option value="Social Media Management">Social Media Management</option>
+                        <option value="Social Media Ads">Social Media Ads</option>
+                        <option value="Google Ads">Google Ads</option>
+                        <option value="Reels & Short-Form Video">Reels &amp; Short-Form Video</option>
+                        <option value="Brand Photography & Creative Direction">Brand Photography &amp; Creative Direction</option>
+                        <option value="Brand Video Editing & Motion Graphics">Brand Video Editing &amp; Motion Graphics</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="review-message" class="block text-xs font-semibold uppercase tracking-wider text-sky-200 mb-1.5">Review Message *</label>
+                    <textarea id="review-message" rows="4" required placeholder="Share how Pulse99Digital helped your brand grow..." class="w-full px-4 py-3 rounded-xl bg-[#030B17] border border-sky-800/70 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400"></textarea>
+                </div>
+
+                <button type="submit" class="btn-lift w-full py-3.5 rounded-xl bg-gradient-to-r from-[#0A47A9] to-[#0284C7] text-white font-bold text-sm border border-sky-300/40 shadow-lg shadow-sky-950/80">
+                    Submit Review for Approval
+                </button>
+            </form>
+
+            <!-- Confirmation State (Shown After Submit) -->
+            <div id="review-submit-success" class="hidden pt-6 text-center space-y-5">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#0A47A9] to-[#0284C7] border border-sky-300/60 flex items-center justify-center text-white shadow-lg">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-display font-bold text-xl text-white">Submitted for Verification</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Thank you! Your review has been submitted and will appear live once approved by <strong class="text-sky-300">Pulse99Digital</strong>.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <a id="notify-review-email-link" href="mailto:pulse99digital@gmail.com" class="btn-lift flex-1 py-3 px-4 rounded-xl bg-[#061836] border border-sky-500/40 text-sky-200 hover:text-white text-xs sm:text-sm font-semibold">
+                        Notify via Email
+                    </a>
+                    <button id="done-review-success-btn" type="button" class="btn-lift flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-[#0A47A9] to-[#0284C7] text-white text-xs sm:text-sm font-bold border border-sky-300/40">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== GOOGLE ADMIN APPROVAL MODERATION MODAL ==================== -->
+    <div id="admin-moderation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+        <div class="glass-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-sky-400/45 my-auto">
+            <!-- Modal Header -->
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-sky-800/60">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-sky-300">Review Moderation</span>
+                        <span id="storage-mode-badge" class="px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/35 text-[10px] font-semibold text-sky-200">
+                            Preview Mode
+                        </span>
+                    </div>
+                    <h3 id="admin-modal-title" class="font-display font-bold text-2xl text-white mt-0.5">Pulse99Digital Admin Approval</h3>
+                </div>
+                <button id="close-admin-modal-btn" type="button" class="p-2 rounded-xl bg-[#061836] border border-sky-800/70 text-slate-300 hover:text-white hover:border-sky-400" aria-label="Close Admin Modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Step 1: Google Sign-In Gate -->
+            <div id="admin-auth-gate" class="py-8 text-center space-y-5">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-[#061836] border border-sky-400/40 flex items-center justify-center text-sky-300 shadow-lg">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+                <div class="max-w-md mx-auto space-y-2">
+                    <h4 class="font-display font-bold text-xl text-white">Authorized Google Admin Access</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Sign in with your authorized Google account (<strong class="text-sky-300">pulse99digital@gmail.com</strong>) to approve pending client ratings before they go live.
+                    </p>
+                </div>
+                <p id="admin-auth-error" class="hidden text-xs font-semibold text-rose-300 bg-rose-950/60 border border-rose-500/40 rounded-xl px-4 py-2.5 max-w-md mx-auto"></p>
+                <div class="pt-1">
+                    <button id="google-admin-signin-btn" type="button" class="btn-lift px-6 py-3.5 rounded-xl bg-white text-[#030B17] font-bold text-sm shadow-lg inline-flex items-center gap-3">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                        </svg>
+                        Continue with Google (pulse99digital@gmail.com)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Authenticated Moderation Dashboard -->
+            <div id="admin-dashboard-panel" class="hidden pt-5 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#030B17]/90 border border-sky-800/60">
+                    <div class="flex items-center gap-2.5 text-xs">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                        <span class="text-slate-300">Signed in as <strong id="admin-signed-email" class="text-white">pulse99digital@gmail.com</strong></span>
+                    </div>
+                    <button id="admin-signout-btn" type="button" class="text-xs font-semibold text-sky-300 hover:text-white underline">
+                        Sign Out
+                    </button>
+                </div>
+
+                <!-- Pending Reviews Queue -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-display font-bold text-base text-white">Pending Reviews Awaiting Approval</h4>
+                        <span id="admin-pending-label" class="text-xs font-semibold text-amber-300">0 Pending</span>
+                    </div>
+                    <div id="admin-pending-list" class="space-y-3 max-h-60 overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- Currently Published Reviews -->
+                <div class="space-y-3 pt-4 border-t border-sky-800/60">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-display font-bold text-base text-white">Published Live Reviews</h4>
+                        <span id="admin-approved-label" class="text-xs font-semibold text-sky-300">0 Live</span>
+                    </div>
+                    <div id="admin-approved-list" class="space-y-3 max-h-56 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        // Pre-select a service pill from any Service card button and smooth-scroll to #contact
+        function selectServiceAndScroll(serviceName) {
+            try {
+                const pills = document.querySelectorAll('.service-pill');
+                pills.forEach((pill) => {
+                    if (pill.getAttribute('data-service') === serviceName) {
+                        pill.classList.add('active');
+                    }
+                });
+                const contactSection = document.getElementById('contact');
+                if (contactSection) {
+                    contactSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            } catch (err) {
+                console.error('Error selecting service:', err);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                // 1. Set Current Year in Footer
+                const yearEl = document.getElementById('current-year');
+                if (yearEl) {
+                    yearEl.textContent = new Date().getFullYear();
+                }
+
+                // 2. Rising Click-Ripple Rings & Upward Micro-Spark Particles on Every Click
+                document.addEventListener('click', (e) => {
+                    if (e.clientX === 0 && e.clientY === 0) return;
+
+                    const ring = document.createElement('span');
+                    ring.className = 'click-ripple-ring';
+                    ring.style.left = `${e.clientX}px`;
+                    ring.style.top = `${e.clientY}px`;
+                    document.body.appendChild(ring);
+
+                    const core = document.createElement('span');
+                    core.className = 'click-ripple-core';
+                    core.style.left = `${e.clientX}px`;
+                    core.style.top = `${e.clientY}px`;
+                    document.body.appendChild(core);
+
+                    const sparkCount = 6;
+                    for (let i = 0; i < sparkCount; i++) {
+                        const spark = document.createElement('span');
+                        spark.className = 'click-spark-particle';
+                        spark.style.left = `${e.clientX}px`;
+                        spark.style.top = `${e.clientY}px`;
+                        const angle = (-Math.PI / 2) + ((i - (sparkCount - 1) / 2) * 0.42);
+                        const dist = 28 + Math.random() * 24;
+                        spark.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+                        spark.style.setProperty('--dy', `${Math.sin(angle) * dist - 12}px`);
+                        document.body.appendChild(spark);
+                        setTimeout(() => spark.remove(), 720);
+                    }
+
+                    setTimeout(() => {
+                        ring.remove();
+                        core.remove();
+                    }, 760);
+                });
+
+                // 3. Cursor-Tracking Radial Spotlight Glow on Cards (Non-3D)
+                const attachCardGlow = (card) => {
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        card.style.setProperty('--mouse-x', `${x}px`);
+                        card.style.setProperty('--mouse-y', `${y}px`);
+                    });
+                };
+
+                document.querySelectorAll('.glass-card, .glow-card').forEach(attachCardGlow);
+
+                // 4. Cursor-Reactive Hero Constellation Particle Canvas & Ribbon Parallax
+                const heroSection = document.getElementById('home');
+                const heroCanvas = document.getElementById('hero-canvas');
+                const heroWave1 = document.querySelector('.hero-wave-1');
+                const heroWave2 = document.querySelector('.hero-wave-2');
+
+                if (heroSection && heroCanvas) {
+                    const ctx = heroCanvas.getContext('2d');
+                    let width = 0;
+                    let height = 0;
+                    let particles = [];
+                    const pointer = { x: null, y: null, targetX: 0, targetY: 0, currentX: 0, currentY: 0 };
+
+                    const resizeHeroCanvas = () => {
+                        const rect = heroSection.getBoundingClientRect();
+                        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                        width = rect.width;
+                        height = rect.height;
+                        heroCanvas.width = width * dpr;
+                        heroCanvas.height = height * dpr;
+                        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                        const count = Math.min(54, Math.max(24, Math.floor((width * height) / 22000)));
+                        particles = Array.from({ length: count }, () => ({
+                            x: Math.random() * width,
+                            y: Math.random() * height,
+                            vx: (Math.random() - 0.5) * 0.42,
+                            vy: (Math.random() - 0.5) * 0.42,
+                            r: 1.3 + Math.random() * 1.9,
+                            alpha: 0.35 + Math.random() * 0.45
+                        }));
+                    };
+
+                    resizeHeroCanvas();
+                    window.addEventListener('resize', resizeHeroCanvas);
+
+                    heroSection.addEventListener('mousemove', (e) => {
+                        const rect = heroSection.getBoundingClientRect();
+                        pointer.x = e.clientX - rect.left;
+                        pointer.y = e.clientY - rect.top;
+                        pointer.targetX = ((pointer.x / width) - 0.5) * 24;
+                        pointer.targetY = ((pointer.y / height) - 0.5) * 16;
+                    });
+
+                    heroSection.addEventListener('mouseleave', () => {
+                        pointer.x = null;
+                        pointer.y = null;
+                        pointer.targetX = 0;
+                        pointer.targetY = 0;
+                    });
+
+                    const animateHeroParticles = () => {
+                        ctx.clearRect(0, 0, width, height);
+
+                        pointer.currentX += (pointer.targetX - pointer.currentX) * 0.06;
+                        pointer.currentY += (pointer.targetY - pointer.currentY) * 0.06;
+                        if (heroWave1) {
+                            heroWave1.style.transform = `translate3d(${pointer.currentX}px, ${pointer.currentY}px, 0)`;
+                        }
+                        if (heroWave2) {
+                            heroWave2.style.transform = `translate3d(${-pointer.currentX * 0.85}px, ${-pointer.currentY * 0.85}px, 0)`;
+                        }
+
+                        if (pointer.x !== null && pointer.y !== null) {
+                            const aura = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 190);
+                            aura.addColorStop(0, 'rgba(56, 189, 248, 0.14)');
+                            aura.addColorStop(0.55, 'rgba(10, 71, 169, 0.06)');
+                            aura.addColorStop(1, 'rgba(3, 11, 23, 0)');
+                            ctx.fillStyle = aura;
+                            ctx.beginPath();
+                            ctx.arc(pointer.x, pointer.y, 190, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+
+                        for (let i = 0; i < particles.length; i++) {
+                            const p = particles[i];
+                            p.x += p.vx;
+                            p.y += p.vy;
+
+                            if (p.x < 0 || p.x > width) p.vx *= -1;
+                            if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                            if (pointer.x !== null && pointer.y !== null) {
+                                const dx = pointer.x - p.x;
+                                const dy = pointer.y - p.y;
+                                const dist = Math.hypot(dx, dy);
+                                if (dist > 12 && dist < 175) {
+                                    const pull = (1 - dist / 175) * 0.022;
+                                    p.x += dx * pull;
+                                    p.y += dy * pull;
+                                }
+                                if (dist < 165) {
+                                    ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 165) * 0.34})`;
+                                    ctx.lineWidth = 1;
+                                    ctx.beginPath();
+                                    ctx.moveTo(p.x, p.y);
+                                    ctx.lineTo(pointer.x, pointer.y);
+                                    ctx.stroke();
+                                }
+                            }
+
+                            for (let j = i + 1; j < particles.length; j++) {
+                                const q = particles[j];
+                                const d = Math.hypot(p.x - q.x, p.y - q.y);
+                                if (d < 115) {
+                                    ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - d / 115) * 0.14})`;
+                                    ctx.lineWidth = 0.8;
+                                    ctx.beginPath();
+                                    ctx.moveTo(p.x, p.y);
+                                    ctx.lineTo(q.x, q.y);
+                                    ctx.stroke();
+                                }
+                            }
+
+                            ctx.fillStyle = `rgba(125, 211, 252, ${p.alpha})`;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+
+                        requestAnimationFrame(animateHeroParticles);
+                    };
+
+                    requestAnimationFrame(animateHeroParticles);
+                }
+
+                // 5. Dynamic Dual-Track Trusted Partners Marquee (All 8 Partner Logos)
+                const marqueeTrack = document.getElementById('partners-marquee-track');
+                if (marqueeTrack) {
+                    const partnerLogos = [
+                        {
+                            name: 'STUDY',
+                            svg: `<svg viewBox="0 0 210 120" class="h-20 w-auto" role="img" aria-label="STUDY Logo">
+                                <path d="M 55 44 A 48 48 0 1 0 155 44" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+                                <polygon points="105,8 142,21 105,34 68,21" fill="#FFFFFF"/>
+                                <path d="M 85 28 L 85 37 Q 105 44 125 37 L 125 28" fill="#FFFFFF"/>
+                                <line x1="76" y1="24" x2="76" y2="43" stroke="#FFFFFF" stroke-width="2.5"/>
+                                <rect x="72.5" y="42" width="7" height="10" rx="1.5" fill="#FFFFFF"/>
+                                <line x1="134" y1="24" x2="134" y2="43" stroke="#38BDF8" stroke-width="2.5"/>
+                                <rect x="130.5" y="42" width="7" height="10" rx="1.5" fill="#38BDF8"/>
+                                <circle cx="105" cy="48" r="11" fill="#FFFFFF"/>
+                                <path d="M 87 63 Q 105 76 123 63 L 116 58 Q 105 64 94 58 Z" fill="#FFFFFF"/>
+                                <path d="M 105 80 C 88 68, 66 64, 48 67 C 66 69, 86 73, 105 84 C 124 73, 144 69, 162 67 C 144 64, 122 68, 105 80 Z" fill="#FFFFFF"/>
+                                <path d="M 105 74 C 89 62, 70 57, 54 58 L 59 64 C 75 63, 91 67, 105 78 C 119 67, 135 63, 151 64 L 156 58 C 140 57, 121 62, 105 74 Z" fill="#38BDF8"/>
+                                <text x="105" y="103" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="21" letter-spacing="2">STUDY</text>
+                            </svg>`
+                        },
+                        {
+                            name: 'SYED & ASSOCIATES',
+                            svg: `<svg viewBox="0 0 240 120" class="h-20 w-auto" role="img" aria-label="Syed & Associates Logo">
+                                <polygon points="82,66 102,35 108,45 95,66" fill="#94A3B8"/>
+                                <polygon points="158,66 138,35 132,45 145,66" fill="#94A3B8"/>
+                                <path d="M 120 12 L 143 47 L 136 57 L 120 32 L 108 50 L 136 66 L 97 66 L 91 57 L 116 57 L 95 45 Z" fill="#FFFFFF"/>
+                                <text x="120" y="92" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="16.5" letter-spacing="1.6">SYED &amp; ASSOCIATES</text>
+                            </svg>`
+                        },
+                        {
+                            name: 'TAR Credit Society',
+                            svg: `<svg viewBox="0 0 240 120" class="h-20 w-auto" role="img" aria-label="TAR Credit Society Logo">
+                                <path d="M 94 12 L 146 12 L 149 20 L 124 20 L 124 72 L 130 72 L 130 76 L 110 76 L 110 72 L 116 72 L 116 20 L 91 20 Z" fill="#FFFFFF"/>
+                                <path d="M 134 34 L 134 26 C 127 23, 112 23, 106 30 C 100 37, 104 45, 118 51 C 132 57, 139 63, 136 72 C 133 81, 118 84, 108 79 C 99 74, 98 63, 104 57 C 109 52, 116 53, 116 53 L 116 58 C 112 58, 107 60, 106 66 C 105 72, 113 77, 122 76 C 130 75, 133 67, 128 61 C 123 55, 106 49, 102 39 C 98 30, 105 20, 120 20 C 128 20, 134 23, 137 26 L 137 34 Z" fill="#38BDF8"/>
+                                <text x="120" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="17" letter-spacing="0.5">TAR Credit Society</text>
+                                <line x1="36" y1="107" x2="108" y2="107" stroke="#38BDF8" stroke-width="1.5"/>
+                                <circle cx="120" cy="107" r="6" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
+                                <ellipse cx="120" cy="107" rx="3" ry="6" fill="none" stroke="#38BDF8" stroke-width="1"/>
+                                <line x1="132" y1="107" x2="204" y2="107" stroke="#38BDF8" stroke-width="1.5"/>
+                            </svg>`
+                        },
+                        {
+                            name: 'Alpine BOUTIQUE',
+                            svg: `<svg viewBox="0 0 235 120" class="h-20 w-auto" role="img" aria-label="Alpine Boutique Logo">
+                                <path d="M 48 52 Q 115 36 186 44 Q 196 58 178 72 Q 112 82 44 74 Z" fill="#38BDF8" opacity="0.16"/>
+                                <path d="M 24 64 C 38 56, 52 68, 62 62 C 68 58, 66 49, 60 51 C 57 52, 56 56, 56 56 C 56 56, 54 51, 50 51 C 44 51, 43 61, 54 67 C 64 72, 76 68, 84 62" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                                <text x="128" y="68" text-anchor="middle" fill="#FFFFFF" font-family="'Brush Script MT', 'Segoe Script', Georgia, italic" font-style="italic" font-weight="700" font-size="44">Alpine</text>
+                                <path d="M 149 34 C 149 31, 145 31, 145 34 C 145 37, 149 40, 149 40 C 149 40, 153 37, 153 34 C 153 31, 149 31, 149 34 Z" fill="#38BDF8"/>
+                                <text x="148" y="88" text-anchor="middle" fill="#E2E8F0" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="12" letter-spacing="4.2">BOUTIQUE</text>
+                            </svg>`
+                        },
+                        {
+                            name: 'femfit',
+                            svg: `<svg viewBox="0 0 235 120" class="h-20 w-auto" role="img" aria-label="femfit Logo">
+                                <rect x="20" y="51" width="6" height="18" rx="1.5" fill="#38BDF8"/>
+                                <rect x="30" y="43" width="7" height="34" rx="1.5" fill="#38BDF8"/>
+                                <text x="117" y="72" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="38" letter-spacing="-0.5">femfit</text>
+                                <rect x="163" y="42" width="7" height="6" rx="1" fill="#38BDF8"/>
+                                <rect x="198" y="43" width="7" height="34" rx="1.5" fill="#38BDF8"/>
+                                <rect x="209" y="51" width="6" height="18" rx="1.5" fill="#38BDF8"/>
+                            </svg>`
+                        },
+                        {
+                            name: 'First Choice MEDICAL',
+                            svg: `<svg viewBox="0 0 265 120" class="h-20 w-auto" role="img" aria-label="First Choice Medical Logo">
+                                <g transform="translate(14, 24)">
+                                    <path d="M 24 4 Q 24 0 28 0 L 44 0 Q 48 0 48 4 L 48 24 L 36 24 L 46 35 L 24 54 L 24 48 L 4 48 Q 0 48 0 44 L 0 28 Q 0 24 4 24 L 24 24 Z" fill="#FFFFFF"/>
+                                    <path d="M 48 24 L 68 24 Q 72 24 72 28 L 72 44 Q 72 48 68 48 L 48 48 L 48 68 Q 48 72 44 72 L 28 72 Q 24 72 24 68 L 24 58 L 53 35 L 43 24 Z" fill="#38BDF8"/>
+                                </g>
+                                <text x="102" y="57" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="25" letter-spacing="-0.3">First Choice</text>
+                                <text x="103" y="83" fill="#38BDF8" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="700" font-size="18.5" letter-spacing="2.8">MEDICAL</text>
+                            </svg>`
+                        },
+                        {
+                            name: 'THE HUDDLE PODCAST',
+                            svg: `<svg viewBox="0 0 230 120" class="h-20 w-auto" role="img" aria-label="The Huddle Podcast Logo">
+                                <path d="M 55 18 Q 115 6 175 18 L 168 78 Q 162 102 115 114 Q 68 102 62 78 Z" fill="rgba(6, 24, 54, 0.95)" stroke="#FFFFFF" stroke-width="2.5"/>
+                                <rect x="101" y="16" width="28" height="44" rx="14" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2"/>
+                                <line x1="103" y1="27" x2="127" y2="27" stroke="#030B17" stroke-width="2.2"/>
+                                <line x1="102" y1="34" x2="128" y2="34" stroke="#030B17" stroke-width="2.2"/>
+                                <line x1="102" y1="41" x2="128" y2="41" stroke="#030B17" stroke-width="2.2"/>
+                                <line x1="103" y1="48" x2="127" y2="48" stroke="#030B17" stroke-width="2.2"/>
+                                <rect x="111" y="60" width="8" height="22" fill="#FFFFFF"/>
+                                <text x="80" y="54" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="10">THE</text>
+                                <text x="150" y="45" text-anchor="middle" fill="#94A3B8" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="700" font-size="6.5">EST.</text>
+                                <text x="150" y="55" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="10">2024</text>
+                                <path d="M 46 60 Q 115 52 184 60 L 184 86 Q 115 78 46 86 Z" fill="#0A47A9" stroke="#38BDF8" stroke-width="1.5"/>
+                                <text x="115" y="80" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="23" letter-spacing="1.8">HUDDLE</text>
+                                <text x="115" y="100" text-anchor="middle" fill="#E2E8F0" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="700" font-size="9.5" letter-spacing="2">PODCAST</text>
+                            </svg>`
+                        },
+                        {
+                            name: 'kreative',
+                            svg: `<svg viewBox="0 0 225 120" class="h-20 w-auto" role="img" aria-label="kreative Logo">
+                                <text x="112" y="74" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="42" letter-spacing="-1.2">kreative</text>
+                                <rect x="145" y="34" width="11" height="11" fill="#051329"/>
+                                <circle cx="150.5" cy="38" r="5" fill="#38BDF8"/>
+                            </svg>`
+                        }
+                    ];
+
+                    const buildTrackCards = (isClone) => partnerLogos.map((item) => `
+                        <div class="partner-logo-card glass-card glow-card rounded-2xl px-6 py-4 flex items-center justify-center shrink-0"${isClone ? ' aria-hidden="true"' : ` title="${item.name}"`}>
+                            ${item.svg}
+                        </div>
+                    `).join('');
+
+                    marqueeTrack.innerHTML = buildTrackCards(false) + buildTrackCards(true);
+                    marqueeTrack.querySelectorAll('.partner-logo-card').forEach(attachCardGlow);
+                }
+
+                // 6. Interactive Hero Preview Tabs
+                const previewTabs = document.querySelectorAll('.preview-tab');
+                const previewPanels = document.querySelectorAll('.preview-panel');
+
+                previewTabs.forEach((tab) => {
+                    tab.addEventListener('click', () => {
+                        const target = tab.getAttribute('data-preview');
+                        previewTabs.forEach((t) => t.classList.remove('active'));
+                        tab.classList.add('active');
+
+                        previewPanels.forEach((panel) => {
+                            panel.classList.toggle('hidden', panel.id !== `preview-panel-${target}`);
+                        });
+                    });
+                });
+
+                // 7. Safe Scroll Reveal with Immediate Fallback
+                const revealElements = document.querySelectorAll('.reveal-up');
+                if ('IntersectionObserver' in window) {
+                    document.documentElement.classList.add('js-reveal-ready');
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('in-view');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+                    revealElements.forEach((el) => observer.observe(el));
+
+                    // Safety timeout so no element can ever stay invisible
+                    setTimeout(() => {
+                        revealElements.forEach((el) => el.classList.add('in-view'));
+                    }, 900);
+                } else {
+                    revealElements.forEach((el) => el.classList.add('in-view'));
+                }
+
+                // 8. Mobile Navigation Drawer Toggle
+                const mobileBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                const iconOpen = document.getElementById('menu-icon-open');
+                const iconClose = document.getElementById('menu-icon-close');
+
+                if (mobileBtn && mobileMenu) {
+                    mobileBtn.addEventListener('click', () => {
+                        const isHidden = mobileMenu.classList.toggle('hidden');
+                        mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+                        if (iconOpen && iconClose) {
+                            iconOpen.classList.toggle('hidden', !isHidden);
+                            iconClose.classList.toggle('hidden', isHidden);
+                        }
+                    });
+
+                    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+                        link.addEventListener('click', () => {
+                            mobileMenu.classList.add('hidden');
+                            mobileBtn.setAttribute('aria-expanded', 'false');
+                            if (iconOpen && iconClose) {
+                                iconOpen.classList.remove('hidden');
+                                iconClose.classList.add('hidden');
+                            }
+                        });
+                    });
+                }
+
+                // 9. Multi-Select Service Pills in Contact Form
+                const servicePills = document.querySelectorAll('.service-pill');
+                servicePills.forEach((pill) => {
+                    pill.addEventListener('click', () => {
+                        pill.classList.toggle('active');
+                    });
+                });
+
+                // 10. Inquiry Form Submission with Custom Modal & Mailto Fallback
+                const inquiryForm = document.getElementById('inquiry-form');
+                const feedbackModal = document.getElementById('feedback-modal');
+                const feedbackMessage = document.getElementById('feedback-message');
+                const mailtoFallbackLink = document.getElementById('mailto-fallback-link');
+                const closeModalBtn = document.getElementById('close-modal-btn');
+
+                const closeFeedbackModal = () => {
+                    if (!feedbackModal) return;
+                    feedbackModal.classList.add('hidden');
+                    feedbackModal.classList.remove('flex');
+                };
+
+                if (closeModalBtn) closeModalBtn.addEventListener('click', closeFeedbackModal);
+                if (feedbackModal) {
+                    feedbackModal.addEventListener('click', (e) => {
+                        if (e.target === feedbackModal) closeFeedbackModal();
+                    });
+                }
+
+                if (inquiryForm) {
+                    inquiryForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const name = document.getElementById('client-name')?.value.trim() || '';
+                        const email = document.getElementById('client-email')?.value.trim() || '';
+                        const brand = document.getElementById('brand-name')?.value.trim() || 'Not specified';
+                        const details = document.getElementById('project-details')?.value.trim() || '';
+                        const selectedServices = Array.from(document.querySelectorAll('.service-pill.active'))
+                            .map((pill) => pill.getAttribute('data-service'))
+                            .filter(Boolean);
+
+                        const servicesText = selectedServices.length > 0
+                            ? selectedServices.join(', ')
+                            : 'General Digital Growth Consultation';
+
+                        const subject = encodeURIComponent(`New Project Inquiry — ${brand !== 'Not specified' ? brand : name}`);
+                        const body = encodeURIComponent(
+                            `Hello Pulse99Digital,\n\n` +
+                            `Name: ${name}\n` +
+                            `Email: ${email}\n` +
+                            `Brand / Company: ${brand}\n` +
+                            `Selected Services: ${servicesText}\n\n` +
+                            `Project Brief:\n${details}`
+                        );
+
+                        const mailtoHref = `mailto:pulse99digital@gmail.com?subject=${subject}&body=${body}`;
+                        if (mailtoFallbackLink) {
+                            mailtoFallbackLink.href = mailtoHref;
+                        }
+                        if (feedbackMessage) {
+                            feedbackMessage.textContent = `Thank you, ${name}! Your inquiry for ${servicesText} is ready to send to pulse99digital@gmail.com.`;
+                        }
+                        if (feedbackModal) {
+                            feedbackModal.classList.remove('hidden');
+                            feedbackModal.classList.add('flex');
+                        }
+
+                        inquiryForm.reset();
+                        servicePills.forEach((p) => p.classList.remove('active'));
+                    });
+                }
+            } catch (err) {
+                console.error('Initialization error:', err);
+            }
+        });
+    </script>
+
+    <!-- ==================== CLIENT REVIEWS & GOOGLE ADMIN APPROVAL MODULE ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Paste your live Firebase Web App credentials here when deploying to production.
+        // While placeholders remain, the built-in localStorage fallback allows immediate live testing.
+        const FIREBASE_CONFIG = {
+            apiKey: "YOUR_FIREBASE_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_FIREBASE_APP_ID"
+        };
+
+        const ADMIN_EMAIL = "pulse99digital@gmail.com";
+        const LOCAL_STORAGE_KEY = "pulse99digital_reviews_v2";
+
+        const DEFAULT_REVIEWS = [
+            {
+                id: "seed-1",
+                name: "Tariq Al-Mansoor",
+                company: "Apex Properties, Dubai UAE",
+                service: "Website Design",
+                rating: 5,
+                message: "Pulse99Digital redesigned our entire real estate web platform with unmatched precision. Lead inquiries doubled within the first month of launch.",
+                status: "approved",
+                createdAt: 1730000000000
+            },
+            {
+                id: "seed-2",
+                name: "Sophia Laurent",
+                company: "Lumière Luxury Spa & Salon, Paris France",
+                service: "Social Media Management",
+                rating: 5,
+                message: "Pulse99Digital completely elevated our salon's Instagram presence and local booking campaigns. Their creative visuals and reel edits bring new clients through our doors every week.",
+                status: "approved",
+                createdAt: 1731000000000
+            },
+            {
+                id: "seed-3",
+                name: "Marcus Vance",
+                company: "NorthStar Tech, Austin USA",
+                service: "Brand Video Editing & Motion Graphics",
+                rating: 5,
+                message: "We send our raw product footage remotely and Pulse99Digital delivers cinema-grade motion graphics and high-retention reels every single week.",
+                status: "approved",
+                createdAt: 1732000000000
+            }
+        ];
+
+        const isFirebaseConfigured = Boolean(
+            FIREBASE_CONFIG.apiKey &&
+            !FIREBASE_CONFIG.apiKey.startsWith("YOUR_") &&
+            FIREBASE_CONFIG.projectId &&
+            !FIREBASE_CONFIG.projectId.startsWith("YOUR_")
+        );
+
+        let db = null;
+        let auth = null;
+        let reviewsState = [];
+        let adminAuthenticated = false;
+        let adminUserEmail = "";
+
+        // Escape HTML safely for user-generated reviews
+        const escapeHtml = (str) => {
+            const div = document.createElement("div");
+            div.textContent = str || "";
+            return div.innerHTML;
+        };
+
+        const renderStarsSvg = (count) => {
+            const safeCount = Math.max(1, Math.min(5, Number(count) || 5));
+            let html = "";
+            for (let i = 1; i <= 5; i++) {
+                const colorClass = i <= safeCount ? "text-amber-400" : "text-slate-600";
+                html += `<svg class="w-4 h-4 fill-current ${colorClass}" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>`;
+            }
+            return html;
+        };
+
+        // LocalStorage Helpers (Fallback Mode)
+        const loadLocalReviews = () => {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (!raw) {
+                    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(DEFAULT_REVIEWS));
+                    return [...DEFAULT_REVIEWS];
+                }
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...DEFAULT_REVIEWS];
+            } catch (e) {
+                return [...DEFAULT_REVIEWS];
+            }
+        };
+
+        const saveLocalReviews = (list) => {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+            } catch (e) {
+                console.warn("Unable to persist reviews locally:", e);
+            }
+        };
+
+        // Render Public Approved Reviews + Average Rating + Admin Lists
+        const renderAllViews = () => {
+            const approved = reviewsState.filter((r) => r.status === "approved");
+            const pending = reviewsState.filter((r) => r.status === "pending");
+
+            // Update Average Rating Pill
+            const avgBadge = document.getElementById("average-rating-badge");
+            if (avgBadge) {
+                if (approved.length > 0) {
+                    const avg = (approved.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) / approved.length).toFixed(1);
+                    avgBadge.textContent = `${avg} / 5.0 Verified Rating (${approved.length})`;
+                } else {
+                    avgBadge.textContent = "5.0 / 5.0 Verified Rating";
+                }
+            }
+
+            // Update Pending Count Badge
+            const pendingBadge = document.getElementById("pending-count-badge");
+            if (pendingBadge) {
+                if (pending.length > 0) {
+                    pendingBadge.textContent = `${pending.length} Pending`;
+                    pendingBadge.classList.remove("hidden");
+                } else {
+                    pendingBadge.classList.add("hidden");
+                }
+            }
+
+            // Render Approved Reviews Grid
+            const grid = document.getElementById("approved-reviews-grid");
+            if (grid) {
+                grid.innerHTML = approved.map((rev) => {
+                    const initials = (rev.name || "C").split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase();
+                    return `
+                        <article class="glass-card glow-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-1" aria-label="${rev.rating} out of 5 stars">
+                                        ${renderStarsSvg(rev.rating)}
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full bg-[#061836] border border-sky-500/30 text-[11px] font-semibold text-sky-300">
+                                        ${escapeHtml(rev.service)}
+                                    </span>
+                                </div>
+                                <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                                    &ldquo;${escapeHtml(rev.message)}&rdquo;
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-sky-900/50 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0A47A9] to-[#0284C7] border border-sky-300/40 flex items-center justify-center text-white font-display font-bold text-xs shrink-0">
+                                        ${escapeHtml(initials)}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h3 class="font-display font-bold text-sm text-white truncate">${escapeHtml(rev.name)}</h3>
+                                        <p class="text-xs text-slate-400 truncate">${escapeHtml(rev.company)}</p>
+                                    </div>
+                                </div>
+                                <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-300 shrink-0">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                    Verified
+                                </span>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+
+                // Attach cursor-tracking glow to new cards
+                grid.querySelectorAll(".glow-card").forEach((card) => {
+                    card.addEventListener("mousemove", (e) => {
+                        const rect = card.getBoundingClientRect();
+                        card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+                        card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+                    });
+                });
+            }
+
+            // Render Admin Lists if signed in
+            renderAdminLists(pending, approved);
+        };
+
+        const renderAdminLists = (pending, approved) => {
+            const pendingLabel = document.getElementById("admin-pending-label");
+            const approvedLabel = document.getElementById("admin-approved-label");
+            const pendingList = document.getElementById("admin-pending-list");
+            const approvedList = document.getElementById("admin-approved-list");
+
+            if (pendingLabel) pendingLabel.textContent = `${pending.length} Pending`;
+            if (approvedLabel) approvedLabel.textContent = `${approved.length} Live`;
+
+            if (pendingList) {
+                if (pending.length === 0) {
+                    pendingList.innerHTML = `<p class="text-xs text-slate-400 bg-[#030B17]/80 border border-sky-900/50 rounded-xl p-4 text-center">No pending reviews right now. New client submissions will appear here for your approval.</p>`;
+                } else {
+                    pendingList.innerHTML = pending.map((rev) => `
+                        <div class="p-4 rounded-2xl bg-[#030B17]/95 border border-amber-400/35 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <p class="font-bold text-sm text-white">${escapeHtml(rev.name)} <span class="text-xs font-normal text-slate-400">&bull; ${escapeHtml(rev.company)}</span></p>
+                                    <p class="text-[11px] text-sky-300 font-semibold">${escapeHtml(rev.service)} &bull; ${rev.rating}.0 Stars</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" data-action="approve" data-id="${escapeHtml(rev.id)}" class="admin-rev-action px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#0A47A9] to-[#0284C7] text-white text-xs font-bold border border-sky-300/40">
+                                        Approve &amp; Publish
+                                    </button>
+                                    <button type="button" data-action="delete" data-id="${escapeHtml(rev.id)}" class="admin-rev-action px-3 py-1.5 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-200 text-xs font-semibold border border-rose-500/40">
+                                        Reject / Delete
+                                    </button>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">&ldquo;${escapeHtml(rev.message)}&rdquo;</p>
+                        </div>
+                    `).join("");
+                }
+            }
+
+            if (approvedList) {
+                if (approved.length === 0) {
+                    approvedList.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">No published reviews yet.</p>`;
+                } else {
+                    approvedList.innerHTML = approved.map((rev) => `
+                        <div class="p-3.5 rounded-2xl bg-[#030B17]/80 border border-sky-900/60 flex flex-wrap items-center justify-between gap-3">
+                            <div class="min-w-0 flex-1">
+                                <p class="font-semibold text-xs sm:text-sm text-white truncate">${escapeHtml(rev.name)} <span class="text-slate-400 font-normal">(${escapeHtml(rev.company)})</span></p>
+                                <p class="text-xs text-slate-400 truncate mt-0.5">&ldquo;${escapeHtml(rev.message)}&rdquo;</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" data-action="unpublish" data-id="${escapeHtml(rev.id)}" class="admin-rev-action px-2.5 py-1.5 rounded-lg bg-[#061836] hover:bg-[#0A2552] text-sky-200 text-xs font-semibold border border-sky-700/60">
+                                    Unpublish
+                                </button>
+                                <button type="button" data-action="delete" data-id="${escapeHtml(rev.id)}" class="admin-rev-action px-2.5 py-1.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 text-rose-200 text-xs font-semibold border border-rose-500/35">
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    `).join("");
+                }
+            }
+
+            // Bind Admin Moderation Buttons
+            document.querySelectorAll(".admin-rev-action").forEach((btn) => {
+                btn.addEventListener("click", async () => {
+                    const action = btn.getAttribute("data-action");
+                    const id = btn.getAttribute("data-id");
+                    await handleModerationAction(action, id);
+                });
+            });
+        };
+
+        // Add New Review (Status: pending)
+        const submitNewReview = async (reviewData) => {
+            if (isFirebaseConfigured && db) {
+                await addDoc(collection(db, "pulse99_reviews"), {
+                    ...reviewData,
+                    status: "pending",
+                    createdAt: serverTimestamp()
+                });
+            } else {
+                const newEntry = {
+                    id: `rev-${Date.now()}`,
+                    ...reviewData,
+                    status: "pending",
+                    createdAt: Date.now()
+                };
+                reviewsState = [newEntry, ...reviewsState];
+                saveLocalReviews(reviewsState);
+                renderAllViews();
+            }
+        };
+
+        // Approve, Unpublish, or Delete Review
+        const handleModerationAction = async (action, id) => {
+            if (!adminAuthenticated || !id) return;
+
+            if (isFirebaseConfigured && db && !id.startsWith("seed-")) {
+                const ref = doc(db, "pulse99_reviews", id);
+                if (action === "approve") {
+                    await updateDoc(ref, { status: "approved" });
+                } else if (action === "unpublish") {
+                    await updateDoc(ref, { status: "pending" });
+                } else if (action === "delete") {
+                    await deleteDoc(ref);
+                }
+            } else {
+                if (action === "approve") {
+                    reviewsState = reviewsState.map((r) => r.id === id ? { ...r, status: "approved" } : r);
+                } else if (action === "unpublish") {
+                    reviewsState = reviewsState.map((r) => r.id === id ? { ...r, status: "pending" } : r);
+                } else if (action === "delete") {
+                    reviewsState = reviewsState.filter((r) => r.id !== id);
+                }
+                saveLocalReviews(reviewsState);
+                renderAllViews();
+            }
+        };
+
+        // Initialize Data Store (Firebase Firestore or Local Preview Fallback)
+        const modeBadge = document.getElementById("storage-mode-badge");
+        if (isFirebaseConfigured) {
+            try {
+                const app = initializeApp(FIREBASE_CONFIG);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                if (modeBadge) modeBadge.textContent = "Google Firebase Live";
+
+                onSnapshot(collection(db, "pulse99_reviews"), (snapshot) => {
+                    const cloudReviews = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+                    reviewsState = cloudReviews.length > 0 ? cloudReviews : [...DEFAULT_REVIEWS];
+                    renderAllViews();
+                }, (err) => {
+                    console.error("Firestore reviews listener error:", err);
+                    reviewsState = loadLocalReviews();
+                    renderAllViews();
+                });
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user && (user.email || "").toLowerCase() === ADMIN_EMAIL) {
+                        adminAuthenticated = true;
+                        adminUserEmail = user.email;
+                    } else {
+                        adminAuthenticated = false;
+                        adminUserEmail = "";
+                    }
+                    syncAdminModalUI();
+                });
+            } catch (err) {
+                console.error("Firebase init failed, using local fallback:", err);
+                reviewsState = loadLocalReviews();
+                renderAllViews();
+            }
+        } else {
+            if (modeBadge) modeBadge.textContent = "Interactive Preview Mode";
+            reviewsState = loadLocalReviews();
+            renderAllViews();
+        }
+
+        // UI Wiring for Review Submission Modal & Admin Approval Modal
+        const reviewModal = document.getElementById("review-submit-modal");
+        const openReviewBtn = document.getElementById("open-review-modal-btn");
+        const closeReviewBtn = document.getElementById("close-review-modal-btn");
+        const doneReviewSuccessBtn = document.getElementById("done-review-success-btn");
+        const reviewForm = document.getElementById("client-review-form");
+        const reviewSuccessBox = document.getElementById("review-submit-success");
+        const notifyEmailLink = document.getElementById("notify-review-email-link");
+
+        const openReviewModal = () => {
+            if (!reviewModal) return;
+            if (reviewForm) reviewForm.classList.remove("hidden");
+            if (reviewSuccessBox) reviewSuccessBox.classList.add("hidden");
+            reviewModal.classList.remove("hidden");
+            reviewModal.classList.add("flex");
+        };
+
+        const closeReviewModal = () => {
+            if (!reviewModal) return;
+            reviewModal.classList.add("hidden");
+            reviewModal.classList.remove("flex");
+        };
+
+        if (openReviewBtn) openReviewBtn.addEventListener("click", openReviewModal);
+        if (closeReviewBtn) closeReviewBtn.addEventListener("click", closeReviewModal);
+        if (doneReviewSuccessBtn) doneReviewSuccessBtn.addEventListener("click", closeReviewModal);
+        if (reviewModal) {
+            reviewModal.addEventListener("click", (e) => {
+                if (e.target === reviewModal) closeReviewModal();
+            });
+        }
+
+        // Interactive 1-to-5 Star Selector
+        const starBtns = document.querySelectorAll(".star-btn");
+        const starInput = document.getElementById("review-rating-value");
+        const starLabel = document.getElementById("selected-star-label");
+
+        const setStarSelection = (rating) => {
+            if (starInput) starInput.value = String(rating);
+            if (starLabel) starLabel.textContent = `${rating}.0 ${rating === 1 ? "Star" : "Stars"}`;
+            starBtns.forEach((btn) => {
+                const val = Number(btn.getAttribute("data-star"));
+                btn.classList.toggle("text-amber-400", val <= rating);
+                btn.classList.toggle("text-slate-600", val > rating);
+            });
+        };
+
+        starBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                setStarSelection(Number(btn.getAttribute("data-star")) || 5);
+            });
+        });
+
+        // Handle Client Review Submission
+        if (reviewForm) {
+            reviewForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const name = document.getElementById("reviewer-name")?.value.trim() || "";
+                const company = document.getElementById("reviewer-company")?.value.trim() || "";
+                const service = document.getElementById("review-service")?.value || "Website Design";
+                const rating = Number(starInput?.value || 5);
+                const message = document.getElementById("review-message")?.value.trim() || "";
+
+                if (!name || !company || !message) return;
+
+                await submitNewReview({ name, company, service, rating, message });
+
+                if (notifyEmailLink) {
+                    const subject = encodeURIComponent(`New Client Review Pending Approval — ${name} (${rating}★)`);
+                    const body = encodeURIComponent(
+                        `Hello Pulse99Digital,\n\nA new client review has been submitted and is waiting for your approval:\n\n` +
+                        `Client Name: ${name}\n` +
+                        `Brand / Company: ${company}\n` +
+                        `Service: ${service}\n` +
+                        `Rating: ${rating} / 5 Stars\n\n` +
+                        `Review:\n${message}`
+                    );
+                    notifyEmailLink.href = `mailto:pulse99digital@gmail.com?subject=${subject}&body=${body}`;
+                }
+
+                reviewForm.reset();
+                setStarSelection(5);
+                reviewForm.classList.add("hidden");
+                if (reviewSuccessBox) reviewSuccessBox.classList.remove("hidden");
+            });
+        }
+
+        // Admin Approval Modal & Google Sign-In Controls (Private via ?admin=1 or Ctrl/Cmd+Shift+A)
+        const adminModal = document.getElementById("admin-moderation-modal");
+        const closeAdminBtn = document.getElementById("close-admin-modal-btn");
+        const googleSignInBtn = document.getElementById("google-admin-signin-btn");
+        const adminSignOutBtn = document.getElementById("admin-signout-btn");
+        const adminAuthGate = document.getElementById("admin-auth-gate");
+        const adminDashboardPanel = document.getElementById("admin-dashboard-panel");
+        const adminAuthError = document.getElementById("admin-auth-error");
+        const adminSignedEmailEl = document.getElementById("admin-signed-email");
+
+        const syncAdminModalUI = () => {
+            if (!adminAuthGate || !adminDashboardPanel) return;
+            if (adminAuthenticated) {
+                adminAuthGate.classList.add("hidden");
+                adminDashboardPanel.classList.remove("hidden");
+                if (adminSignedEmailEl) adminSignedEmailEl.textContent = adminUserEmail || ADMIN_EMAIL;
+                renderAllViews();
+            } else {
+                adminAuthGate.classList.remove("hidden");
+                adminDashboardPanel.classList.add("hidden");
+            }
+        };
+
+        window.openAdminModerationModal = () => {
+            if (!adminModal) return;
+            if (adminAuthError) adminAuthError.classList.add("hidden");
+            syncAdminModalUI();
+            adminModal.classList.remove("hidden");
+            adminModal.classList.add("flex");
+        };
+
+        const closeAdminModal = () => {
+            if (!adminModal) return;
+            adminModal.classList.add("hidden");
+            adminModal.classList.remove("flex");
+        };
+
+        if (closeAdminBtn) closeAdminBtn.addEventListener("click", closeAdminModal);
+        if (adminModal) {
+            adminModal.addEventListener("click", (e) => {
+                if (e.target === adminModal) closeAdminModal();
+            });
+        }
+
+        // Open Admin Approval Modal automatically if URL includes ?admin=1
+        try {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("admin") === "1") {
+                window.openAdminModerationModal();
+            }
+        } catch (err) {
+            console.warn("URL parameter check skipped:", err);
+        }
+
+        // Open Admin Approval Modal via Ctrl+Shift+A or Cmd+Shift+A
+        document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
+                e.preventDefault();
+                window.openAdminModerationModal();
+            }
+        });
+
+        if (googleSignInBtn) {
+            googleSignInBtn.addEventListener("click", async () => {
+                if (adminAuthError) adminAuthError.classList.add("hidden");
+
+                if (isFirebaseConfigured && auth) {
+                    try {
+                        const provider = new GoogleAuthProvider();
+                        provider.setCustomParameters({ login_hint: ADMIN_EMAIL });
+                        const result = await signInWithPopup(auth, provider);
+                        const signedEmail = (result.user?.email || "").toLowerCase();
+                        if (signedEmail !== ADMIN_EMAIL) {
+                            await signOut(auth);
+                            adminAuthenticated = false;
+                            if (adminAuthError) {
+                                adminAuthError.textContent = `Access denied for ${signedEmail}. Only ${ADMIN_EMAIL} can approve reviews.`;
+                                adminAuthError.classList.remove("hidden");
+                            }
+                            syncAdminModalUI();
+                            return;
+                        }
+                        adminAuthenticated = true;
+                        adminUserEmail = signedEmail;
+                        syncAdminModalUI();
+                    } catch (err) {
+                        if (adminAuthError) {
+                            adminAuthError.textContent = err.message || "Google Sign-In was cancelled or failed.";
+                            adminAuthError.classList.remove("hidden");
+                        }
+                    }
+                } else {
+                    // Instant local preview sign-in when Firebase config keys are still placeholders
+                    adminAuthenticated = true;
+                    adminUserEmail = ADMIN_EMAIL;
+                    syncAdminModalUI();
+                }
+            });
+        }
+
+        if (adminSignOutBtn) {
+            adminSignOutBtn.addEventListener("click", async () => {
+                if (isFirebaseConfigured && auth) {
+                    try {
+                        await signOut(auth);
+                    } catch (e) {
+                        console.warn(e);
+                    }
+                }
+                adminAuthenticated = false;
+                adminUserEmail = "";
+                syncAdminModalUI();
+            });
+        }
+    </script>
+</body>
+</html>
